@@ -1,6 +1,6 @@
 /**
  * `scriptChunks`: the addresses of the extra script files Rollup builds alongside `main.mjs`
- * (eg. `/scripts/modules/salary-CBsqf8my.mjs`).
+ * (eg. `/scripts/modules/videoFacade-B4OpN7r3.mjs`).
  *
  * `main.mjs` loads these on demand with `import()` (see `src/scripts/main-modules.mjs`). The service worker
  * (`src/serviceworker.njk`) uses this list to save them when it installs, so they work offline and repeat

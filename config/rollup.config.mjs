@@ -77,28 +77,6 @@ const moduleConfig = {
 }
 
 /**
- * `No JS` config
- * ************************************
- * NOTE: This is generated when there isn't any JS needed to be generated for the website
- * This isn't necessary but I like to generate it anyway
- */
-const nojsConfig = {
-  input: {
-    'main-nojs': `${src}scripts/main-nojs.mjs`
-  },
-  output: {
-    dir: `${dist}scripts/nojs`,
-    format: 'iife',
-    entryFileNames: '[name].js',
-    sourcemap: false
-  },
-  plugins: primaryPlugins(),
-  watch: {
-    clearScreen: false
-  }
-}
-
-/**
  * Vendor config for vendor / 3rd party scripts
  * *********************************************
  * This config literally spits out the vendor scripts supplied
@@ -119,24 +97,13 @@ const configVendor = {
   }
 }
 
-// Create base `configs` variable...
-let configs = [ nojsConfig ]
+// `main.mjs` is always built, so Rollup always has something to build. Whether pages load it is up to
+// `scriptsMain` in `_data/site.js` (see `components/chrome/scripts/scripts.njk`).
+const configs = [moduleConfig]
 
-// If JS is being generated for this website then...
-if (site.scriptsMain) {
-  /**
-   * This is the primary `main-module.mjs` JS
-   */
-  // Update `configs` variable so `nojsConfig` isn't generated...
-  configs = [ moduleConfig ]
-
-  /**
-   * Push `configVendor` to array if `scriptsVendor` is `true` in _data/site.js
-   */
-  if (site.scriptsVendor) {
-    // Pushing `configVendor` to the `configs` array...
-    configs.push(configVendor)
-  }
+// Vendor / 3rd party scripts: only built when pages load them (`scriptsMain` and `scriptsVendor`)
+if (site.scriptsMain && site.scriptsVendor) {
+  configs.push(configVendor)
 }
 
 // 'Spits' out / exports the necessary config stuff...

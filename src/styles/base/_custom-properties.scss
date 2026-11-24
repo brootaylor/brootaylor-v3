@@ -40,16 +40,10 @@
   --black: #{rgb-format($black)};
   --white: #{rgb-format($white)};
   --grey-mid: #{rgb-format($grey-mid)};
-  --grey-mid02: #{rgb-format($grey-mid02)};
-  --grey-mid03: #{rgb-format($grey-mid03)};
-  --grey-light: #{rgb-format($grey-light)};
   --grey-dark: #{rgb-format($grey-dark)};
   --orange-custom: #{rgb-format($orange-custom)};
-  --orange-custom-light: #{rgb-format($orange-custom-light)};
   --green-custom: #{rgb-format($green-custom)};
   --green-custom-light: #{rgb-format($green-custom-light)};
-  --green-custom-lighter: #{rgb-format($green-custom-lighter)};
-  --green-custom-dark: #{rgb-format($green-custom-dark)};
 
   /* Sizes */
   --site-width: #{convert-to-rem($site-width)};

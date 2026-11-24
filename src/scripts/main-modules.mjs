@@ -16,6 +16,11 @@ import addHoneypotLink from './features/honeypot.mjs';
 import registerServiceWorker from './features/serviceWorker.mjs';
 import colourScheme from './features/colourScheme.mjs';
 import replyByEmail from './components/replyByEmail.mjs';
+import {
+  annualSalary,
+  dayRateOutside,
+  dayRateInside,
+} from './features/salary.mjs';
 
 const versionPrintOut = `${name}.${version}`;
 console.info(versionPrintOut);
@@ -38,16 +43,14 @@ if (rootElement.hasAttribute('data-colour-scheme')) {
   colourScheme();
 }
 
-// Method/s called from ./features/salary.mjs
-import('./features/salary.mjs').then(
-  ({ annualSalary, dayRateOutside, dayRateInside }) => {
-    console.groupCollapsed("Bruce's salary expectations");
-    annualSalary();
-    dayRateOutside();
-    dayRateInside();
-    console.groupEnd();
-  },
-);
+// Salary expectations, for anyone curious enough to open the browser console (see ./features/salary.mjs).
+// Imported at the top rather than downloaded separately: it's tiny, and a separate file cost an extra
+// request on every page.
+console.groupCollapsed("Bruce's salary expectations");
+annualSalary();
+dayRateOutside();
+dayRateInside();
+console.groupEnd();
 
 // `<video-facade>` custom element: click-to-load embedded videos, eg. YouTube (see ./components/videoFacade.mjs)
 // Only downloaded on pages that actually contain a video. Rollup outputs it as a separate chunk.
