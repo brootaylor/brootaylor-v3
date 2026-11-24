@@ -3,7 +3,8 @@
  * ===================
  *
  * Blocks known AI training / AI answer synthesis crawlers (and anything that follows the hidden honeypot link),
- * while allowing normal visitors and search engine bots. Blocked requests get the site's 403 page.
+ * while allowing normal visitors and search engine bots. `robots.txt` and `ai.txt` are always served, so blocked
+ * crawlers can still read the rules meant for them. Blocked requests get the site's 403 page.
  *
  * Logging (Netlify UI: Logs > Edge Functions): only blocked requests are logged, one line each, with the page
  * path (no query string) and the user agent. Netlify starts each line with this function's name (`[aiAgents]`),
@@ -39,6 +40,12 @@ const exemptFileTypes = [
 // addresses the page can be reached at. An exact match, so other pages with "honeypot" in their address
 // (eg. a post about honeypots) aren't blocked.
 const honeypotPaths = ['/honeypot', '/honeypot/', '/honeypot.html'];
+
+// The files that tell crawlers what they may and may not do (`src/robots.njk` and `src/ai.njk`). They're always
+// served, even to blocked crawlers: under the robots.txt standard (RFC 9309), a crawler that's refused
+// `robots.txt` (eg. with a 403) may treat the whole site as allowed. So blocking it would hide the very
+// `Disallow` rules meant for that crawler. Everything else it requests is still blocked below.
+const crawlerRulePaths = ['/robots.txt', '/ai.txt'];
 
 // The site's custom 403 page, as a path. It's turned into a full address from each request, so it's always
 // served by the same site that's answering: `netlify dev` locally, a deploy preview, or the live site.
@@ -90,6 +97,11 @@ export default async (request) => {
 
   // Let requests for static assets through without checking
   if (exemptFileTypes.includes(fileExtension)) {
+    return;
+  }
+
+  // Let every crawler read the rules meant for it (see `crawlerRulePaths` above)
+  if (crawlerRulePaths.includes(url.pathname)) {
     return;
   }
 
