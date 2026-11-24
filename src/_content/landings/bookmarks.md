@@ -31,28 +31,11 @@ date: 2024-09-03T17:40:00
         </a>
       </h2>
       <time datetime="{{ bookmark.date | dateTime }}">{{ bookmark.date | dateTimeReadable("d LLLL y, ") }}{{ bookmark.date | dateTimeReadable("t") | lower }}</time>
-      <div class="bookmarks__original"><span class="visually-hidden">Original source can be viewed at</span> <i aria-hidden="true">&rarr;</i> <a href="{{ bookmark.data.bookmarkExternal }}" title="Link to the original source.">{{ bookmark.data.bookmarkLabel }}</a></div>
+      <div class="bookmarks__original"><span class="visually-hidden">Original source can be viewed at</span> <i aria-hidden="true">&rarr;</i> <a href="{{ bookmark.data.bookmarkExternal }}">{{ bookmark.data.bookmarkLabel }}</a></div>
     </article>
   </li>
 {% endfor -%}
 </ul>
 
-{# Pagination component --> (Maybe export this to its own component at some stage) #}
-<nav class="pagination">
-  <h3 class="visually-hidden">Pagination for bookmark posts</h3>
-  <span class="visually-hidden">Page: {{ pagination.pageNumber + 1 }} of {{ pagination.links | length  }}</span>
-  <ul role="list" class="pagination__list | no-list">
-    {% if pagination.nextPageHref -%}
-      <li class="pagination__list-item">
-        <i aria-hidden="true">&larr;</i>
-        <a href="{{ pagination.nextPageHref }}">Older <span class="visually-hidden">posts</span></a>
-      </li>
-    {%- endif %}
-    {%- if pagination.previousPageHref -%}
-      <li class="pagination__list-item">
-        <a href="{{ pagination.previousPageHref }}">Newer <span class="visually-hidden">posts</span></a>
-        <i aria-hidden="true">&rarr;</i>
-      </li>
-    {%- endif %}
-  </ul>
-</nav>
+{# "Older" / "Newer" links (see the partial for details) #}
+{% set postType = "bookmark" %}{% include "components/units/pagination/pagination.njk" %}

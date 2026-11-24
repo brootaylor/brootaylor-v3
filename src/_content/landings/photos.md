@@ -24,7 +24,7 @@ date: 2023-06-08T17:37:00
         <source type="image/webp" srcset="{{ photo.data.image.srcWebp }}">
         <source type="image/jpeg" srcset="{{ photo.data.image.srcJpg }}">
         <img src="{{ photo.data.image.srcJpg }}"
-          alt="{{ photo.data.image.alt }}."
+          alt="{{ photo.data.image.alt | imageAlt }}"
           width="{{ photo.data.image.width }}"
           height="{{ photo.data.image.height }}"
           class="obj-fit"
@@ -32,29 +32,17 @@ date: 2023-06-08T17:37:00
             loading="lazy"
             decoding="async"
           {% endif %}>
-          {%- if photo.data.image.multiple %}{% include "components/core/icons/svg_inline/icon--photos.njk" %}{% endif -%}
       </picture>
+      {#- Posts with several photos: an icon for sighted visitors, and the same information as text for screen
+          readers (it becomes part of the link's name, after the alt text) -#}
+      {%- if photo.data.image.multiple %}
+        {% include "components/core/icons/svg_inline/icon--photos.njk" -%}
+        <span class="visually-hidden">{{ photo.data.image.multiple.amount }} photos in this post</span>
+      {%- endif %}
     </a>
   </li>
 {% endfor -%}
 </ul>
 
-{# Pagination component --> (Maybe export this to its own component at some stage) #}
-<nav class="pagination">
-  <h3 class="visually-hidden">Pagination for photo posts</h3>
-  <span class="visually-hidden">Page: {{ pagination.pageNumber + 1 }} of {{ pagination.links | length  }}</span>
-  <ul role="list" class="pagination__list | no-list">
-    {% if pagination.nextPageHref -%}
-      <li class="pagination__list-item">
-        <i aria-hidden="true">&larr;</i>
-        <a href="{{ pagination.nextPageHref }}">Older <span class="visually-hidden">posts</span></a>
-      </li>
-    {%- endif %}
-    {%- if pagination.previousPageHref -%}
-      <li class="pagination__list-item">
-        <a href="{{ pagination.previousPageHref }}">Newer <span class="visually-hidden">posts</span></a>
-        <i aria-hidden="true">&rarr;</i>
-      </li>
-    {%- endif %}
-  </ul>
-</nav>
+{# "Older" / "Newer" links (see the partial for details) #}
+{% set postType = "photo" %}{% include "components/units/pagination/pagination.njk" %}

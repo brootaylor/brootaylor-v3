@@ -1,0 +1,33 @@
+{#
+  Pagination
+  ==========
+  "Older" and "Newer" links between the pages of a post list (writing, notes, bookmarks and photos).
+  Nothing is output when the list fits on one page.
+
+  Set `postType` before including it, eg. `{% set postType = "writing" %}`. It's used in the hidden heading
+  ("Pagination for writing posts"), so screen reader users can also reach these links by jumping between
+  headings, as with the footer navigation.
+
+  `aria-label` names the landmark, so it can be told apart from the "Primary" and "Footer" navigation.
+  `role="list"` stays on the `<ul>`: Safari drops list semantics from a list styled with `list-style: none`.
+#}
+{% if pagination.links | length > 1 %}
+<nav class="pagination" aria-label="Pagination">
+  <h2 class="visually-hidden">Pagination for {{ postType }} posts</h2>
+  <span class="visually-hidden">Page: {{ pagination.pageNumber + 1 }} of {{ pagination.links | length }}</span>
+  <ul role="list" class="pagination__list | no-list">
+    {% if pagination.nextPageHref -%}
+      <li class="pagination__list-item">
+        <i aria-hidden="true">&larr;</i>
+        <a href="{{ pagination.nextPageHref }}">Older <span class="visually-hidden">posts</span></a>
+      </li>
+    {%- endif %}
+    {%- if pagination.previousPageHref -%}
+      <li class="pagination__list-item">
+        <a href="{{ pagination.previousPageHref }}">Newer <span class="visually-hidden">posts</span></a>
+        <i aria-hidden="true">&rarr;</i>
+      </li>
+    {%- endif %}
+  </ul>
+</nav>
+{% endif %}

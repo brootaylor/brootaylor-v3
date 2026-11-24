@@ -55,31 +55,58 @@ Icon components will show here.
 ### Normal image
 
 {{ images.imageNormal(
-  "/assets/images/featured/featured-img01.jpg",
-  "Featured image")
+  "/assets/images/pages/about/giants_castle_2022.webp",
+  "A view of the Giants Castle mountain in South Africa",
+  "1200",
+  "675",
+  false,
+  "shadow",
+  "lazy")
 }}
 
 ### Multi image
 
 {{ images.imageMulti(
-  "/assets/images/featured/featured-img01.jpg",
-  "Featured image")
+  "/assets/images/pages/styleguide/giants-castle-600.webp",
+  "/assets/images/pages/styleguide/giants-castle-1024.webp",
+  "/assets/images/pages/about/giants_castle_2022.webp",
+  "A view of the Giants Castle mountain in South Africa",
+  "1200",
+  "675",
+  false,
+  "shadow",
+  "lazy")
 }}
 
 ### Normal figure image
 
 {{ images.imageFigure(
-  "/assets/images/featured/featured-img01.jpg",
-  "Featured image",
-  "A starfish on the shore edge")
+  "/assets/images/pages/about/giants_castle_2022.webp",
+  "A view of the Giants Castle mountain in South Africa",
+  "1200",
+  "675",
+  "Giants Castle, South Africa",
+  false,
+  "shadow",
+  "lazy")
 }}
 
 ### Multi figure image
 
 {{ images.imageMultiFigure(
-  "/assets/images/featured/featured-img01.jpg",
-  "Featured image",
-  "A starfish on the shore edge")
+  "/assets/images/pages/styleguide/giants-castle-320.webp",
+  "/assets/images/pages/styleguide/giants-castle-600.webp",
+  "/assets/images/pages/styleguide/giants-castle-768.webp",
+  "/assets/images/pages/styleguide/giants-castle-1024.webp",
+  "/assets/images/pages/about/giants_castle_2022.webp",
+  false,
+  "A view of the Giants Castle mountain in South Africa",
+  "1200",
+  "675",
+  "Giants Castle, South Africa",
+  false,
+  "shadow",
+  "lazy")
 }}
 
 ---

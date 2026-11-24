@@ -40,21 +40,21 @@
 		#}
 		<ol role="list" class="form__list | no-list">
 			<li class="form__item">
-				<label class="form__label" for="name">{{ labelName }} <small class="visually-hidden">(required field)</small></label>
+				<label class="form__label" for="name">{{ labelName }}</label>
 				<input class="form__input" id="name" name="name" type="text" autocomplete="name" required>
 			</li>
 			<li class="form__item">
-				<label class="form__label" for="email">{{ labelEmail }} <small class="visually-hidden">(required field)</small></label>
+				<label class="form__label" for="email">{{ labelEmail }}</label>
 				<input class="form__input" id="email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required>
 			</li>
 			{# Can be filled in from the address (`?subject=`) when a writing post links here, by
 			   `scripts/components/contactSubject.mjs`. Otherwise it starts empty. #}
 			<li class="form__item">
-				<label class="form__label" for="subject">{{ labelSubject }} <small class="visually-hidden">(required field)</small></label>
+				<label class="form__label" for="subject">{{ labelSubject }}</label>
 				<input class="form__input" id="subject" name="subject" type="text" required>
 			</li>
 			<li class="form__item">
-				<label class="form__label" for="message">{{ labelMessage }} <small class="visually-hidden">(required field)</small></label>
+				<label class="form__label" for="message">{{ labelMessage }}</label>
 				<textarea class="form__input" id="message" name="message" placeholder="{{ messagePlaceholder }}" required></textarea>
 			</li>
 		</ol>

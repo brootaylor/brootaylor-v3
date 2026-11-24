@@ -92,19 +92,20 @@
 	alt="{{ alt | imageAlt }}"
 	width="{{ width }}"
 	height="{{ height }}"
-	class="img-normal{% if position %} | {{ position }}{% endif %}{% if objFit %} | obj-fit{% endif %}{% if shadow %} | shadow{% endif %}"
+	class="img-normal{% if position %} | {{ position }}{% endif %}{% if shadow %} | shadow{% endif %}"
 	{%- if lazyLoad == 'lazy' %}
 		loading="lazy"
 		decoding="async"
 	{% endif %}>
 {% endmacro %}
 
-{# `imageMulti`: for multi responsive images #}
-{% macro imageMulti(src, alt, width, height, position, shadow, lazyLoad) %}
-<img src="{{ src }}"
-	srcset="{{ src }} 256w,
-					{{ src }} 512w,
-					{{ src }} 1024w"
+{# `imageMulti`: for multi responsive images. Pass the same image at three widths (600, 1024 and 1200 pixels
+   wide), and the browser downloads the one that best fits the screen. `srcMedium` is the fallback `src`. #}
+{% macro imageMulti(srcSmall, srcMedium, srcLarge, alt, width, height, position, shadow, lazyLoad) %}
+<img src="{{ srcMedium }}"
+	srcset="{{ srcSmall }} 600w,
+					{{ srcMedium }} 1024w,
+					{{ srcLarge }} 1200w"
 	sizes="(min-width: 20em) 100vw"
 	alt="{{ alt | imageAlt }}"
 	width="{{ width }}"
@@ -162,7 +163,9 @@
 </figure>
 {% endmacro %}
 
-{# `imageMultiFigure`: for multi responsive images wrapped in a `figure` element #}
+{# `imageMultiFigure`: for multi responsive images wrapped in a `figure` element. Pass the same image at
+   320, 600, 768, 1024, 1200 and 2000 pixels wide. `src_XXlarge` (2000) is optional: pass `false` when the
+   original isn't that wide, and it's left out of the `srcset`. #}
 {% macro imageMultiFigure(src_Xsmall, src_Small, src_Medium, src_Large, src_Xlarge, src_XXlarge, alt, width, height, caption, position, shadow, lazyLoad) %}
 <figure{% if position %} class="{{ position }}"{% endif %}>
 	<img src="{{ src_Medium }}"
@@ -170,8 +173,8 @@
 							{{ src_Small }} 600w,
 							{{ src_Medium }} 768w,
 							{{ src_Large }} 1024w,
-							{{ src_Xlarge }} 1200w,
-							{{ src_XXlarge }} 2000w"
+							{{ src_Xlarge }} 1200w
+							{%- if src_XXlarge %}, {{ src_XXlarge }} 2000w{% endif %}"
 			sizes="(min-width: 20em) 100vw"
 			alt="{{ alt | imageAlt }}"
 			width="{{ width }}"

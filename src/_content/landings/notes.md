@@ -33,22 +33,5 @@ date: 2024-03-05T16:59:00
 {% endfor -%}
 </ul>
 
-{# Pagination component --> (Maybe export this to its own component at some stage) #}
-<nav class="pagination">
-  <h3 class="visually-hidden">Pagination for note posts</h3>
-  <span class="visually-hidden">Page: {{ pagination.pageNumber + 1 }} of {{ pagination.links | length  }}</span>
-  <ul role="list" class="pagination__list | no-list">
-    {% if pagination.nextPageHref -%}
-      <li class="pagination__list-item">
-        <i aria-hidden="true">&larr;</i>
-        <a href="{{ pagination.nextPageHref }}">Older <span class="visually-hidden">posts</span></a>
-      </li>
-    {%- endif %}
-    {%- if pagination.previousPageHref -%}
-      <li class="pagination__list-item">
-        <a href="{{ pagination.previousPageHref }}">Newer <span class="visually-hidden">posts</span></a>
-        <i aria-hidden="true">&rarr;</i>
-      </li>
-    {%- endif %}
-  </ul>
-</nav>
+{# "Older" / "Newer" links (see the partial for details) #}
+{% set postType = "note" %}{% include "components/units/pagination/pagination.njk" %}
