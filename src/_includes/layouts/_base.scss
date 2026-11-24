@@ -13,12 +13,17 @@ html {
     }
 }
 
+// Each `dvh` line follows the visible height as a phone's address bar shows and hides. Browsers that don't
+// know `dvh` (eg. KaiOS, Opera Mini) ignore it and use the `vh` line above it.
 body {
   min-height: calc(100vh - 0.5rem);
+  min-height: calc(100dvh - 0.5rem);
   background-color: var(--colour-surface);
 
+    // Minus the 1.5rem frame (`html` padding, above) at the top and bottom
     @include min-width($breakpoint-large) {
       min-height: calc(100vh - 3rem);
+      min-height: calc(100dvh - 3rem);
     }
 }
 

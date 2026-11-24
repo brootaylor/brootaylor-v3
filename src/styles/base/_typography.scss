@@ -111,7 +111,7 @@ abbr {
       text-decoration: underline dotted;
     }
 
-    &:after {
+    &::after {
       font-size: 0.875rem;
       font-style: italic;
       content: " (" attr(title) ")";
@@ -161,7 +161,7 @@ sup {
 // @TODO: Move this code into its own SCSS partail & component
 
 code {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: var(--font-family-code); // See `base/_custom-properties.scss`
   color: var(--colour-code);
 }
 
@@ -203,8 +203,10 @@ pre {
 
 pre {
   white-space: pre-wrap;
+  // Long words and URLs break onto the next line rather than overflowing the box.
+  // `word-wrap` is the older name, for browsers that only know that one (eg. KaiOS 2.5, Opera Mini).
   word-wrap: break-word;
-  word-break: break-word;
+  overflow-wrap: break-word;
   hyphens: auto;
   padding: 2em;
   border-radius: 0.5rem;

@@ -18,10 +18,17 @@
       position: relative;
       overflow: hidden;
       border-radius: 6px;
-      transition-property: margin, padding;
-      transition-duration: 0.25s;
 
-      &:hover {
+      // Animate the frame growing (below) only for people who haven't asked for reduced motion.
+      // Everyone else sees it change straight away.
+      @media (prefers-reduced-motion: no-preference) {
+        transition-property: margin, padding;
+        transition-duration: 0.25s;
+      }
+
+      // Hover, or keyboard focus on the tile's link: the frame grows outward, showing more of the photo
+      &:hover,
+      &:focus-within {
         padding: 0.25em;
         margin: -0.25em;
 
@@ -62,8 +69,13 @@
     @supports (display: grid) {
       --auto-grid-min-size: 12rem;
       gap: 0.50em;
-      transition-property: gap;
-      transition-duration: 0.25s;
+
+        // Animate the gap changing size (when the window is resized past a breakpoint), only for people who
+        // haven't asked for reduced motion
+        @media (prefers-reduced-motion: no-preference) {
+          transition-property: gap;
+          transition-duration: 0.25s;
+        }
 
         @include min-width($breakpoint-medium) {
           gap: 1em;

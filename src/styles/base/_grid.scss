@@ -21,7 +21,7 @@
 ///     .auto-grid {
 ///       display: grid;
 ///       grid-template-columns: repeat(auto-fit, minmax(var(--auto-grid-min-size), 1fr));
-///       grid-gap: 1rem;
+///       gap: 1rem;
 ///
 ///       > * {
 ///         max-width: unset;
@@ -80,7 +80,7 @@
     // Changing from `display: flex` to `display: grid`
     display: grid;
     // Some space between the items
-    grid-gap: 1rem;
+    gap: 1rem;
 
       // @NOTE: Only introducing the `--auto-grid-min-size` variable once the viewport has a bit more space
       @include min-width($breakpoint-small) {
@@ -89,7 +89,7 @@
         // Auto-fit as many items on a row as possible without going under the width set in the `--auto-grid-min-size` custom property
         grid-template-columns: repeat(auto-fit, minmax(var(--auto-grid-min-size), 1fr));
         // Some space between the items
-        grid-gap: 2rem;
+        gap: 2rem;
       }
 
     > * {

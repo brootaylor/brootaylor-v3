@@ -16,6 +16,7 @@
   /* Fonts */
   --font-family-base: #{string.unquote(#{$font-family-base})};
   --font-family-secondary: #{string.unquote(#{$font-family-secondary})};
+  --font-family-code: #{string.unquote(#{$font-family-code})};
   --font-size-base-percent: 100%;
   /* Body text (paragraphs, lists etc.): 18px on small screens, growing with the viewport to 20px on wide ones.
      Every part includes `rem`, so the size follows the browser's text size setting (the middle value adds `vw`

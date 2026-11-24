@@ -3,7 +3,8 @@
 /// Use the `.nowrap` class on any text to prevent text wrapping
 
 %nowrap {
-  text-wrap: nowrap;
+  // `white-space` rather than `text-wrap: nowrap`, which older browsers on the list (eg. Chrome 109) don't support
+  white-space: nowrap;
 }
 
 // Nowrap utility class

@@ -22,6 +22,8 @@
     &:not(.call-out) {
       background: var(--colour-surface-muted);
       border: 1px solid var(--colour-border);
+      // Plain shadow first, for browsers without `color-mix()` (eg. Chrome 109). Others use the second line.
+      box-shadow: -4px 4px 0px 1px rgb(0 0 0 / 0.2);
       box-shadow: -4px 4px 0px 1px color-mix(in oklab, var(--colour-shadow) 20%, transparent);
 
       .card__content {
@@ -35,7 +37,7 @@
 
       a:not(.footnote) {
         // Getting the `a` to cover everyting relative to its parent element (which is the `card`)
-        &:before {
+        &::before {
           content: '';
           z-index: 2;
           position: absolute;
@@ -83,7 +85,7 @@
 .projects-other {
   @supports (display: grid) {
     .auto-grid {
-      grid-gap: 2em;
+      gap: 2em;
 
       @include min-width($breakpoint-small) {
         --auto-grid-min-size: 17rem;
@@ -100,14 +102,22 @@
   .card {
     transition: box-shadow 0.3s ease-in-out;
 
-    img {
-      transition: transform 0.5s ease-in-out;
+    // Hover, or keyboard focus on the card's link (the link covers the whole card): a deeper shadow.
+    // Plain shadow first, for browsers without `color-mix()` (eg. Chrome 109). Others use the second line.
+    &:hover,
+    &:focus-within {
+      box-shadow: -6px 6px 0px 1px rgb(0 0 0 / 0.4);
+      box-shadow: -6px 6px 0px 1px color-mix(in oklab, var(--colour-shadow) 40%, transparent);
     }
 
-    &:hover {
-      box-shadow: -6px 6px 0px 1px color-mix(in oklab, var(--colour-shadow) 40%, transparent);
-
+    // The image also zooms in slightly, but only for people who haven't asked for reduced motion
+    @media (prefers-reduced-motion: no-preference) {
       img {
+        transition: transform 0.5s ease-in-out;
+      }
+
+      &:hover img,
+      &:focus-within img {
         transform: scale(1.1);
       }
     }
@@ -119,7 +129,7 @@
 
   @supports (display: grid) {
     .auto-grid {
-      grid-gap: 2em;
+      gap: 2em;
 
       @include min-width($breakpoint-small) {
         --auto-grid-min-size: 23rem;

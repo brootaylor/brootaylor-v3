@@ -13,10 +13,15 @@
     margin-block-end: 0;
     background: var(--colour-surface-muted);
     border: 1px solid var(--colour-border);
+    // Plain shadows first, for browsers without `color-mix()` (eg. Chrome 109). Others use the second line.
+    box-shadow: -4px 4px 0px 1px rgb(0 0 0 / 0.2);
     box-shadow: -4px 4px 0px 1px color-mix(in oklab, var(--colour-shadow) 20%, transparent);
     transition: box-shadow 0.3s ease-in-out;
 
-    &:hover {
+    // Hover, or keyboard focus on the card's link (the link covers the whole card): a deeper shadow
+    &:hover,
+    &:focus-within {
+      box-shadow: -6px 6px 0px 1px rgb(0 0 0 / 0.4);
       box-shadow: -6px 6px 0px 1px color-mix(in oklab, var(--colour-shadow) 40%, transparent);
     }
 
@@ -50,7 +55,7 @@
 
       a {
         // Getting the `a` to cover everyting relative to its parent element (which is the `card`)
-        &:before {
+        &::before {
           content: '';
           z-index: 2;
           position: absolute;
