@@ -22,7 +22,13 @@ date: 2026-09-29T16:11:04.180Z
       <div class="card__content">
         <header class="card__header">
           <h2 class="card__title">
-            <img alt="" src="{{ blog.favicon }}" width="16" height="16" loading="lazy" decoding="async">
+            {#- The blog's icon, saved at build time (see `blogroll.11tydata.js`). Decorative: the name is next to it. #}
+            {%- if blog.favicon %}
+            <picture>
+              <source type="image/webp" srcset="{{ blog.favicon.webp[0].url }}">
+              <img alt="" src="{{ blog.favicon.png[0].url }}" width="24" height="24" loading="lazy" decoding="async">
+            </picture>
+            {%- endif %}
             <a href="{{ blog.url }}">
               {{- blog.name -}}
             </a>
