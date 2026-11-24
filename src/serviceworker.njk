@@ -25,8 +25,9 @@ eleventyExcludeFromCollections: true
 	downloads its offline pages again into the same caches (so they're current), and everything else that's
 	already cached (eg. images and scripts) is kept.
 
-	What's saved: the stylesheet and offline pages when the service worker installs, the site's scripts at the
-	same time (see `staticScripts`), and pages and images as they're visited. The static cache stays small:
+	What's saved: the stylesheet and the offline page when the service worker installs (it can't install without
+	them), plus the offline pages and the site's scripts at the same time (optional, see `updateStaticCache()`),
+	and pages and images as they're visited. The static cache stays small:
 	it's replaced whenever `assetVersion` changes, and in between, `tidyStaticCache()` removes anything that's
 	dropped off this build's lists (eg. a post that's no longer one of the latest five) on `activate`. Visited
 	pages and images are kept to `maxPages` and `maxImages` by `trimCache()`.
@@ -94,11 +95,6 @@ const offlinePages = [
     '{{ site.start_url }}'
 ];
 
-// Define non-mandatory static assets
-// These assets are cached but won't block service worker installation if they fail to cache
-const staticNonMandatory = [
-    '/assets/images/common/logo-social.png'
-];
 {# `main.css`'s `?version=` uses the same `assetVersion` fingerprint as
    `cacheName` above, and must match the address the pages use (see
    `components/chrome/meta/meta.njk`), so this SW caches the CSS the pages ask for. #}
@@ -131,30 +127,37 @@ const staticScripts = [
 ];
 
 /**
- * Updates the static cache with mandatory and non-mandatory items
- * @returns {Promise} A promise that resolves when caching is complete
+ * Saves the files the service worker needs:
+ * - `staticMandatory` (the stylesheet and the offline page) MUST be saved, or installation fails.
+ * - The offline pages and the scripts are optional. If they can't be saved, installation still succeeds and the
+ *   failure is logged. `addAll()` is all-or-nothing, so each offline page is saved on its own: one page that can't
+ *   be fetched only loses that page, not all of them. The scripts stay one batch, as they're needed together.
+ * Everything is waited for, so the browser keeps the service worker running until it's finished. If the saving were
+ * only started, the browser could stop it part-way through and some offline pages would never be saved.
+ * @returns {Promise} Resolves once everything has finished; rejects only if the mandatory batch fails
  */
 function updateStaticCache() {
     return caches.open(staticCacheName)
     .then(staticCache => {
-        // These items won't block the installation of the Service Worker
-        staticCache.addAll([...offlinePages, ...staticNonMandatory])
-        .catch(error => {
-            console.error('Failed to cache non-mandatory assets:', error);
-        });
-        // The scripts are saved in a batch of their own. `addAll()` is all-or-nothing, so if they shared the
-        // batch above, one script that couldn't be fetched would stop every offline page being saved too.
-        // Like that batch, it doesn't block installation.
-        if (staticScripts.length) {
-            staticCache.addAll(staticScripts)
-            .catch(error => {
-                console.error('Failed to cache scripts:', error);
-            });
-        }
-        // These items MUST be cached for the Service Worker to complete installation
-        return staticCache.addAll(
-            staticMandatory
-        );
+        // Each optional save logs its own failure and never rejects, so this waits for all of them without ever
+        // failing installation
+        const optionalBatches = Promise.all([
+            ...offlinePages.map(path => staticCache.add(path)
+                .catch(error => {
+                    console.error(`Failed to cache offline page ${path}:`, error);
+                })),
+            staticScripts.length
+                ? staticCache.addAll(staticScripts)
+                    .catch(error => {
+                        console.error('Failed to cache scripts:', error);
+                    })
+                : Promise.resolve()
+        ]);
+
+        return Promise.all([
+            staticCache.addAll(staticMandatory),
+            optionalBatches
+        ]);
     });
 }
 
@@ -207,7 +210,7 @@ function clearOldCaches() {
 function tidyStaticCache() {
     // The lists hold paths (eg. `/about`); the cache holds full addresses, so compare those
     const currentFiles = new Set(
-        [...staticMandatory, ...staticNonMandatory, ...offlinePages, ...staticScripts]
+        [...staticMandatory, ...offlinePages, ...staticScripts]
         .map(path => new URL(path, location.origin).href)
     );
     return caches.open(staticCacheName)

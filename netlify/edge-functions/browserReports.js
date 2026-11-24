@@ -18,7 +18,8 @@
  * - `application/csp-report`: the older `report-uri` format, one CSP report
  *
  * Privacy: only what helps fix a problem is logged (the page path, what happened, and a short code sample for
- * CSP reports). No IP address or browser details, and query strings are removed from addresses. The AI crawler
+ * CSP reports). No IP address or browser details, and query strings are removed from addresses. Every logged
+ * value has line breaks removed and is cut short, so a made-up report can't add fake lines to the logs. The AI crawler
  * edge function (`aiAgents.js`) skips this path, as reports never come from crawlers.
  * Only POST requests reach this function (see `config` at the bottom; anything else gets the site's 404 page).
  * A POST that isn't a report is ignored, and every reply is the same empty 204, so the endpoint gives nothing away.
@@ -27,6 +28,17 @@
 // Reports are small. Anything bigger isn't a real report, so it isn't read.
 const maxBodySize = 64 * 1024;
 const maxReportsLogged = 20; // per request; the Reporting API can batch several together
+
+/**
+ * Makes a value from a report safe to log: control characters (including line breaks) become spaces, so a
+ * made-up report can't add fake lines to the logs, and the value is cut to `maxLength` characters.
+ */
+function clean(value, maxLength = 100) {
+  return String(value ?? '')
+    .replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g, ' ')
+    .trim()
+    .slice(0, maxLength);
+}
 
 /**
  * Shortens an address to its origin and path, without the query string or `#fragment`.
@@ -39,9 +51,9 @@ function trimUrl(value) {
 
   try {
     const url = new URL(value);
-    return `${url.origin}${url.pathname}`;
+    return clean(`${url.origin}${url.pathname}`);
   } catch {
-    return String(value).slice(0, 100);
+    return clean(value);
   }
 }
 
@@ -50,7 +62,7 @@ function trimUrl(value) {
  */
 function pagePath(value) {
   try {
-    return new URL(value).pathname;
+    return clean(new URL(value).pathname, 200);
   } catch {
     return '(unknown page)';
   }
@@ -92,26 +104,51 @@ function describe(report) {
   // Other report types (eg. `deprecation`, `intervention`): an id or reason, a message and where it happened
   const { id, featureId, reason, message, sourceFile, lineNumber } =
     report.body;
-  const what = [
-    id || featureId || reason,
-    message && String(message).slice(0, 160),
-  ]
+  const what = [clean(id || featureId || reason), clean(message, 160)]
     .filter(Boolean)
     .join(': ');
   const where = sourceFile
-    ? ` | source: ${trimUrl(sourceFile)}:${lineNumber ?? '?'}`
+    ? ` | source: ${trimUrl(sourceFile)}:${Number.isFinite(lineNumber) ? lineNumber : '?'}`
     : '';
-  return `[Browser report] ${String(report.type).slice(0, 40)} ${what || '(no details)'} | page: ${pagePath(report.url)}${where}`;
+  return `[Browser report] ${clean(report.type, 40)} ${what || '(no details)'} | page: ${pagePath(report.url)}${where}`;
 }
 
 function describeCsp({ page, directive, blocked, sample, disposition }) {
   // `report` = only reported (report-only rules); `enforce` = actually blocked
   const mode = disposition === 'report' ? 'report-only' : 'blocked';
-  const sampleText = sample ? ` | sample: ${String(sample).slice(0, 40)}` : '';
+  const sampleText = sample ? ` | sample: ${clean(sample, 40)}` : '';
   return (
-    `[CSP report] ${mode} ${directive}: ${trimUrl(blocked) || '(unknown)'} ` +
+    `[CSP report] ${mode} ${clean(directive, 60)}: ${trimUrl(blocked) || '(unknown)'} ` +
     `| page: ${pagePath(page)}${sampleText}`
   );
+}
+
+/**
+ * Reads the request body as text, stopping as soon as it passes `maxBodySize`. Returns `null` when it's too big.
+ * Streamed, so it works the same whether or not the request says how big its body is (`Content-Length`).
+ */
+async function readBody(request) {
+  if (!request.body) {
+    return '';
+  }
+
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder();
+  let size = 0;
+  let text = '';
+
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) {
+      return text + decoder.decode();
+    }
+    size += value.byteLength;
+    if (size > maxBodySize) {
+      await reader.cancel();
+      return null;
+    }
+    text += decoder.decode(value, { stream: true });
+  }
 }
 
 export default async (request) => {
@@ -123,7 +160,11 @@ export default async (request) => {
 
   if (isReport && contentLength <= maxBodySize) {
     try {
-      const text = (await request.text()).slice(0, maxBodySize);
+      const text = await readBody(request);
+      if (text === null) {
+        // Too big to be a real report: ignored
+        return new Response(null, { status: 204 });
+      }
       const data = JSON.parse(text);
       const reports = (Array.isArray(data) ? data : [data]).slice(
         0,
