@@ -43,6 +43,14 @@
           }
       }
 
+      // Keyboard focus ring. The link's own outline is cut off by `overflow: hidden` (above), which the
+      // growing frame needs, but an element's own outline isn't, so the ring goes on the tile instead.
+      // Same colour and size as the site-wide one (`layouts/_base.scss`).
+      &:has(a:focus-visible) {
+        outline: 3px solid var(--colour-focus);
+        outline-offset: 3px;
+      }
+
       a {
         display: block;
         border-radius: 6px;
