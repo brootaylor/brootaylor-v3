@@ -55,12 +55,19 @@
         font-size: 0.9rem;
       }
 
-      // All list items except the last 4
-      &:not(:nth-last-child(-n+4)) {
+      // All list items except the last 4 (the icon links), and except a crossed-out link
+      &:not(:nth-last-child(-n+4)):not(.site-footer__item--deleted) {
         a {
           display: inline-flex;
           box-shadow: none;
         }
+      }
+
+      // A crossed-out link (`deleted` in `navigation.js`, see `footer.njk`): text, not an icon, so it's
+      // sized like the text links at the end of the list. No fading: it keeps the normal link colour, so
+      // it stays readable.
+      &.site-footer__item--deleted {
+        font-size: 0.9rem;
       }
 
       // Back to top link

@@ -18,12 +18,17 @@
 
 			{% for navitem in navigation.footernav %}
 				{% if loop.first %}<ul role="list" class="no-list">{% endif %}
-					<li>
+					<li{% if navitem.deleted %} class="site-footer__item--deleted"{% endif %}>
 						<a href="{{ navitem.url }}"
-							{% if navitem.delete %} title="{{ navitem.delete.label }}"{% endif %}
 							{% if navitem.external %} rel="external{% if navitem.verified %} me{% endif %}"{% endif %}
 							{% if (page.url | pretty) == navitem.url %} aria-current="page"{% endif %}>
-							{% if navitem.icon %}
+							{% if navitem.deleted %}
+								{#- An account I no longer use (`deleted` in `navigation.js`): the label crossed out. `<s>` means
+								   "no longer accurate or relevant". It's shown as text even if there's an icon, because a
+								   line can't be drawn through an icon. Screen readers can't be relied on to announce
+								   crossed-out text, so the hidden text says it too. -#}
+								<s>{{ navitem.label }}</s><span class="visually-hidden"> (no longer used{% if navitem.note %}: {{ navitem.note }}{% endif %})</span>
+							{% elif navitem.icon %}
 								<span class="visually-hidden">{{ navitem.label }}</span>
 								{#- The "x" data value doesn't have a matching icon--x.njk file (still named
 								   icon--twitter.njk from before the rebrand) - map it explicitly so this

@@ -46,6 +46,14 @@ export default {
       position: 10,
     },
   ],
+  // Footer links (`components/global/footer/footer.njk`). Each item has a `label` and `url`, plus optionally:
+  // - `icon`: shows that icon (`components/core/icons/svg_inline/icon--<icon>.njk`) instead of the label
+  // - `external`: adds `rel="external"`; with `verified`, `rel="external me"` (says the profile is mine,
+  //   which is what Mastodon checks to show a link as verified)
+  // - `document`: not a page, so the service worker doesn't save it for offline use (eg. the RSS feed)
+  // - `deleted`: shows the label crossed out (`<s>`), even if there's an icon, for an account I no longer use.
+  //   Point `url` at a post that explains why. An optional `note` adds the reason as hidden text for screen
+  //   readers, eg. `note: 'I think this is my final goodbye to Twitter.'`
   footernav: [
     {
       label: 'GitHub',
