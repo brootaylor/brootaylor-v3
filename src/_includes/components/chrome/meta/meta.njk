@@ -1,6 +1,7 @@
-{# These variables are set here to pull from the global `site.json` file #}
+{# These variables are set here to pull from the global `site.js` file #}
 {% set metaTitle = site.metaTitle %}
-{% set metaDescription = site.metaDescription %}
+{# The meta description: the page's `summary` (set further down), or the author description when a page has none #}
+{% set metaDescription = site.author.description %}
 {% set metaImage = site.metaImage %}
 {% set metaImageAlt = site.metaImageAlt %}
 {% set rootUrl = site.rootUrl %}
@@ -21,7 +22,7 @@
 	{% if bodyClass == 'homepage' %}
 		{% set pageTitle = metaTitle %}
 	{% else %}
-		{% set pageTitle = title + ' • ' + metaDescription %}
+		{% set pageTitle = title + ' • ' + site.titleSuffix %}
 	{% endif %}
 {% else %}
 	{% set pageTitle = metaTitle %}
@@ -128,12 +129,12 @@
 <link rel="apple-touch-icon" sizes="180x180" href="{{ site.icon | url }}">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/ico/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/ico/favicon-16x16.png">
-<link rel="mask-icon" href="/assets/ico/safari-pinned-tab.svg" color="{{ site.theme_color_ios }}">
+<link rel="mask-icon" href="/assets/ico/safari-pinned-tab.svg" color="{{ site.themeColorIos }}">
 <link rel="shortcut icon" href="{{ site.favicon | url }}">
 <link rel="manifest" href="/manifest.json">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="{{ site.short_name }}">
-<meta name="theme-color" content="{{ site.theme_color_android }}">
+<meta name="apple-mobile-web-app-title" content="{{ site.shortName }}">
+<meta name="theme-color" content="{{ site.themeColorAndroid }}">
 
 {#
 	Preconnect / dns-prefect stuff...

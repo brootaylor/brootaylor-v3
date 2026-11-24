@@ -3,28 +3,28 @@ const isLocal = process.env.LOCAL_ENV === 'true'; // Check if running in local e
 
 export default {
   name: 'Bruce Taylor',
-  short_name: 'BWT',
+  shortName: 'BWT',
   metaTitle: 'Bruce Taylor • Web Developer & UI Engineer',
-  metaDescription: 'Bruce Taylor',
+  titleSuffix: 'Bruce Taylor', // Added after each page's title, in `<title>` and the structured data names (eg. "Writing • Bruce Taylor")
   metaImage: '/assets/images/common/broo-social-square-600.jpg',
   metaImageAlt: 'Profile picture of Bruce Taylor',
   logoAlt: 'Site logo for Bruce Taylor',
   lang: 'en-gb',
-  start_url: '/',
+  startUrl: '/',
   display: 'standalone',
   rootUrl: isLocal ? process.env.LOCAL_ENV_URL : process.env.URL || '',
   environment: process.env.NODE_ENV,
   logo: '/assets/images/common/logo.png',
-  theme_color_android: '#212227',
-  theme_color_ios: '#212227',
-  background_color_android: '#ffffff',
-  accent_color: '#212227',
+  themeColorAndroid: '#212227',
+  themeColorIos: '#212227',
+  backgroundColorAndroid: '#ffffff',
+  accentColor: '#212227',
   favicon: '/assets/ico/favicon.ico',
   icon: '/assets/ico/apple-touch-icon.png',
-  icon_192: '/assets/ico/android-chrome-192x192.png',
-  icon_512: '/assets/ico/android-chrome-512x512.png',
-  icon_maskable_196: '/assets/ico/android-chrome-maskable-196x196.png', // Maskable icon for Android devices (https://web.dev/maskable-icon-audit/),
-  icon_maskable_512: '/assets/ico/android-chrome-maskable-512x512.png', // Maskable icon for Android devices (https://web.dev/maskable-icon-audit/)
+  icon192: '/assets/ico/android-chrome-192x192.png',
+  icon512: '/assets/ico/android-chrome-512x512.png',
+  iconMaskable196: '/assets/ico/android-chrome-maskable-196x196.png', // Maskable icon for Android devices (https://web.dev/maskable-icon-audit/)
+  iconMaskable512: '/assets/ico/android-chrome-maskable-512x512.png', // Maskable icon for Android devices (https://web.dev/maskable-icon-audit/)
   twitter: '@brootaylor', // Twitter handle
   robotsCrawl: true, // Allow search engine robots to crawl site
   aiCrawl: false, // Allow AI robots to crawl site and train AI models

@@ -60,8 +60,8 @@ const imagePattern = /\.(jpe?g|webp|avif|png|gif|svg)$/i;
 const offlinePage = '/offline';
 {# Builds the list of URLs to pre-cache for offline use: the 5 most recent
    posts, internal main/footer nav links (excluding ones flagged `document`
-   or `external`), all `page`-tagged pages, and the site's start_url. The
-   `pretty` filter (lib/utils/filters/pretty-url.js) strips `(index).html`
+   or `external`), all `page`-tagged pages, and the site's `startUrl`. The
+   `pretty` filter (lib/utils/filters/prettyUrl.js) strips `(index).html`
    so cached URLs match the real permalinks the site actually serves. #}
 // Define pages to be available offline
 // This list is populated dynamically based on your site structure
@@ -92,7 +92,7 @@ const offlinePages = [
 {% for item in allPages | reverse %}
     '{{ item.url | pretty }}',
 {%- endfor %}
-    '{{ site.start_url }}'
+    '{{ site.startUrl }}'
 ];
 
 {# `main.css`'s `?version=` uses the same `assetVersion` fingerprint as

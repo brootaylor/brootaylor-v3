@@ -98,7 +98,7 @@ brootaylor.com
 │
 ├── src
 │   ├── _content                   # Content (Markdown)
-│   ├── _data                      # Global website data (eg. site, messages, navigation, contactform, ai_agents etc.)
+│   ├── _data                      # Global website data (eg. site, messages, navigation, contactform, aiAgents etc.)
 │   ├── _includes                  # Layout templates, partials & components (Nunjucks, JS & SCSS)
 │   ├── assets                     # Assets (ie. Static files like Fonts, Images, Video, Favicons)
 │   ├── scripts                    # JavaScript (Global)

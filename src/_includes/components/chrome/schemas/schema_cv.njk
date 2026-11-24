@@ -30,7 +30,7 @@
 {
 	"@context": "https://schema.org",
 	"@type": "ProfilePage",
-	"name": {{ (title + ' • ' + site.metaDescription) | dump | safe }},
+	"name": {{ (title + ' • ' + site.titleSuffix) | dump | safe }},
 	"url": "{{ site.rootUrl }}{{ page.url | pretty }}",
 	"description": {{ summary | dump | safe }},
 	"inLanguage": "{{ site.lang }}",

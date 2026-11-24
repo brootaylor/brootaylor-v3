@@ -15,23 +15,23 @@ import pluginNavigation from '@11ty/eleventy-navigation';
 import { markdown } from './lib/libraries/markdown.js';
 
 // Import (filters)
-import { prettyUrl } from './lib/utils/filters/pretty-url.js';
+import { prettyUrl } from './lib/utils/filters/prettyUrl.js';
 import { dateOnly } from './lib/utils/filters/dateOnly.js';
 import { dateTime } from './lib/utils/filters/dateTime.js';
 import { dateTimeReadable } from './lib/utils/filters/dateTimeReadable.js';
-import { shuffleArray } from './lib/utils/filters/shuffle-array.js';
-import { imageAlt } from './lib/utils/filters/image-alt.js';
-import { obscureEmail } from './lib/utils/filters/obscure-email.js';
+import { shuffleArray } from './lib/utils/filters/shuffleArray.js';
+import { imageAlt } from './lib/utils/filters/imageAlt.js';
+import { obscureEmail } from './lib/utils/filters/obscureEmail.js';
 
 // Import (transforms)
-import { minifyHtml } from './lib/utils/transforms/minify-html.js';
+import { minifyHtml } from './lib/utils/transforms/minifyHtml.js';
 
 // Headers
 import { writeContentSecurityPolicy } from './lib/utils/headers/contentSecurityPolicy.js';
 
 // Import (shortcodes)
-import { photoGallery } from './lib/shortcodes/photoGallery.js';
-import { projectThumbnails } from './lib/shortcodes/projectThumbnails.js';
+import { photo } from './lib/shortcodes/photo.js';
+import { projectThumbnail } from './lib/shortcodes/projectThumbnail.js';
 import { videoFacade } from './lib/shortcodes/videoFacade.js';
 
 // Import (collections)
@@ -71,8 +71,8 @@ export default function (eleventy) {
 
   // Shortcodes
   eleventy.addShortcode('year', () => `${new Date().getFullYear()}`);
-  eleventy.addNunjucksAsyncShortcode('photo', photoGallery);
-  eleventy.addNunjucksAsyncShortcode('thumbnail', projectThumbnails);
+  eleventy.addNunjucksAsyncShortcode('photo', photo); // One responsive photo, eg. {% photo "path/to/image.jpg", "class", "Alt text.", "lazy" %}
+  eleventy.addNunjucksAsyncShortcode('thumbnail', projectThumbnail); // One project thumbnail image (projects landing)
   eleventy.addNunjucksAsyncShortcode('video', videoFacade); // Click-to-load video facade, any provider, eg. {% video "youtube", "id", "Title", 144 %}
   // Collections
   eleventy.addCollection('pageProjects', pageProjects);

@@ -25,8 +25,8 @@ Disallow: /
 
 {%- if site.aiCrawl == false -%}
 # AI training / answer synthesis agents
-{#- Loops through global `_data` file called `ai_agents.json` #}
-{% for agent in ai_agents %}
+{#- Loops through global `_data` file called `aiAgents.json` #}
+{% for agent in aiAgents %}
 User-agent: {{ agent }}
 Disallow: /
 {% endfor %}
