@@ -54,5 +54,7 @@ export default {
     thumbnail:
       'https://brootaylor.com/assets/images/common/broo-social-square-600.jpg',
     email: 'brootaylor@gmail.com',
+    // Used in the structured data (`components/chrome/schemas/`), so it's written once rather than in each file
+    address: { locality: 'Crawley', region: 'West Sussex', country: 'GB' },
   },
 };

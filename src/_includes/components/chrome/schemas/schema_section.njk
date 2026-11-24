@@ -1,0 +1,42 @@
+{#-
+	Structured data for a section's main page (eg. /writing, /notes, /now).
+	Included by `layouts/base.njk`, which passes the breadcrumb name as `mapping.breadcrumbName` (see its `schemaMap`).
+
+	- Free text (`title`, `summary`) is output with `dump`, which gives a properly quoted and escaped JSON string.
+	  Without it, Nunjucks HTML-escapes the text (eg. "What I'm" becomes "What I&#39;m"), and nothing that reads
+	  JSON-LD decodes HTML entities.
+	- The breadcrumb is a trail from the home page (Home > Section), so `position` counts 1, 2 along the trail.
+#}
+<script type="application/ld+json">
+{
+	"@context": "https://schema.org",
+	"@type": "WebPage",
+	"name": {{ (title + ' • ' + site.metaDescription) | dump | safe }},
+	"url": "{{ site.rootUrl }}{{ page.url | pretty }}",
+	"description": {{ (summary or '') | dump | safe }},
+	"inLanguage": "{{ site.lang }}",
+	"breadcrumb": {
+		"@type": "BreadcrumbList",
+		"itemListElement": [
+			{
+				"@type": "ListItem",
+				"position": 1,
+				"name": "Home",
+				"item": "{{ site.rootUrl }}/"
+			},
+			{
+				"@type": "ListItem",
+				"position": 2,
+				"name": {{ mapping.breadcrumbName | dump | safe }},
+				"item": "{{ site.rootUrl }}{{ page.url | pretty }}"
+			}
+		]
+	},
+	"mainEntity": {
+		"@type": "WebPage",
+		"name": {{ (title + ' • ' + site.metaDescription) | dump | safe }},
+		"description": {{ (summary or '') | dump | safe }},
+		"url": "{{ site.rootUrl }}{{ page.url | pretty }}"
+	}
+}
+</script>

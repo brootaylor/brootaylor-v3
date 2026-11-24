@@ -1,3 +1,8 @@
+{#-
+	Structured data for a writing post. Included by `layouts/base.njk` (see its `schemaMap`).
+	Free text is output with `dump`, which gives a properly quoted and escaped JSON string (see `schema_section.njk`).
+	`dateTime` gives the full ISO date and time in UTC (see `lib/utils/filters/dateTime.js`). It takes no format argument.
+#}
 <script type="application/ld+json">
 {
 	"@context": "https://schema.org",
@@ -6,20 +11,20 @@
 		"@type": "WebPage",
 		"@id": "{{ site.rootUrl }}{{ page.url | pretty }}"
 	},
-	"headline": "{{ title }}",
-	"description": "{{ summary }}",
+	"headline": {{ title | dump | safe }},
+	"description": {{ (summary or '') | dump | safe }},
 	"inLanguage": "{{ site.lang }}",
 	"author": {
 		"@type": "Person",
-		"name": "{{ site.author.name }}",
+		"name": {{ site.author.name | dump | safe }},
 		"url": "{{ site.rootUrl }}/about"
 	},
 	"contentLocation": {
 		"@type": "Place",
-		"name": "{{ location.locality }}, {{ location.country_name }}"
+		"name": {{ (location.locality + ', ' + location.country_name) | dump | safe }}
 	},
-	"dateCreated": "{{ date | dateTime('yyyy-ll-ddt') }}",
-	"datePublished": "{{ date | dateTime('yyyy-ll-ddt') }}"{% if updated %},
-	"dateModified": "{{ updated | dateTime('yyyy-ll-ddt') }}"{% endif %}
+	"dateCreated": "{{ date | dateTime }}",
+	"datePublished": "{{ date | dateTime }}"{% if updated %},
+	"dateModified": "{{ updated | dateTime }}"{% endif %}
 }
 </script>

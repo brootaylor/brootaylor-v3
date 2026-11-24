@@ -1,10 +1,14 @@
+{#-
+	Structured data for the home page. Included by `layouts/base.njk` (see its `schemaMap`).
+	Free text is output with `dump`, which gives a properly quoted and escaped JSON string (see `schema_section.njk`).
+#}
 <script type="application/ld+json">
 {
 	"@context": "https://schema.org",
 	"@type": "WebPage",
-	"name": "{{ site.metaTitle }}",
+	"name": {{ site.metaTitle | dump | safe }},
 	"url": "{{ site.rootUrl }}{{ page.url | pretty }}",
-	"description": "{{ summary }}",
+	"description": {{ (summary or '') | dump | safe }},
 	"inLanguage": "{{ site.lang }}",
 	"breadcrumb": {
 		"@type": "BreadcrumbList",
@@ -19,8 +23,8 @@
 	},
 	"mainEntity": {
 		"@type": "WebPage",
-		"name": "{{ site.metaTitle }}",
-		"description": "{{ summary }}",
+		"name": {{ site.metaTitle | dump | safe }},
+		"description": {{ (summary or '') | dump | safe }},
 		"url": "{{ site.rootUrl }}{{ page.url | pretty }}"
 	},
 	"primaryImageOfPage": {
@@ -29,18 +33,14 @@
 	},
 	"author": {
 		"@type": "Person",
-		"name": "{{ site.author.name }}",
+		"name": {{ site.author.name | dump | safe }},
 		"address": {
 			"@type": "PostalAddress",
-			"addressLocality": "Crawley",
-			"addressRegion": "West Sussex",
-			"addressCountry": "GB"
+			"addressLocality": {{ site.author.address.locality | dump | safe }},
+			"addressRegion": {{ site.author.address.region | dump | safe }},
+			"addressCountry": {{ site.author.address.country | dump | safe }}
 		}
 	},
-	"sameAs": [
-		{% for url in site.socialMedia -%}
-		"{{ url }}"{% if not loop.last %},{% endif%}
-		{% endfor -%}
-	]
+	"sameAs": {{ site.socialMedia | dump | safe }}
 }
 </script>

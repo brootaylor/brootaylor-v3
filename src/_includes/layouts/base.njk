@@ -76,20 +76,22 @@
 		{#
 			Schema Structured Data...
 			Defines a mapping between bodyClass values and their corresponding schema files to include. This is used to include the correct schema file for the current page.
+			The section pages (eg. Writing, Notes, Now) share one file, `schema_section.njk`. Their `breadcrumbName` is
+			the second step in the page's breadcrumb trail (Home > Writing), which that file reads as `mapping.breadcrumbName`.
 		#}
 		{% set schemaMap = [
 			{ bodyClass: 'homepage', schemaFile: 'schema_home.njk' },
-			{ bodyClass: 'projects-home', schemaFile: 'schema_projects-home.njk' },
+			{ bodyClass: 'projects-home', schemaFile: 'schema_section.njk', breadcrumbName: 'Projects' },
 			{ bodyClass: 'projects', schemaFile: 'schema_projects.njk' },
-			{ bodyClass: 'reading', schemaFile: 'schema_reading.njk' },
-			{ bodyClass: 'writing-home', schemaFile: 'schema_writing.njk' },
-			{ bodyClass: 'notes-home', schemaFile: 'schema_notes.njk' },
-			{ bodyClass: 'bookmarks-home', schemaFile: 'schema_bookmarks.njk' },
-			{ bodyClass: 'photos-home', schemaFile: 'schema_photos.njk' },
+			{ bodyClass: 'reading', schemaFile: 'schema_section.njk', breadcrumbName: 'Reading' },
+			{ bodyClass: 'writing-home', schemaFile: 'schema_section.njk', breadcrumbName: 'Writing' },
+			{ bodyClass: 'notes-home', schemaFile: 'schema_section.njk', breadcrumbName: 'Notes' },
+			{ bodyClass: 'bookmarks-home', schemaFile: 'schema_section.njk', breadcrumbName: 'Bookmarks' },
+			{ bodyClass: 'photos-home', schemaFile: 'schema_section.njk', breadcrumbName: 'Photos' },
 			{ bodyClass: 'about', schemaFile: 'schema_about.njk' },
 			{ bodyClass: 'cv', schemaFile: 'schema_cv.njk' },
-			{ bodyClass: 'now', schemaFile: 'schema_now.njk' },
-			{ bodyClass: 'contact', schemaFile: 'schema_contact.njk' },
+			{ bodyClass: 'now', schemaFile: 'schema_section.njk', breadcrumbName: 'Now' },
+			{ bodyClass: 'contact', schemaFile: 'schema_section.njk', breadcrumbName: 'Contact' },
 			{ bodyClass: 'blogroll', schemaFile: 'schema_blogroll.njk' },
 			{ bodyClass: 'blog', schemaFile: 'schema_blogpost.njk' }
 		] %}

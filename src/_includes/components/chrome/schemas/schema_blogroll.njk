@@ -1,15 +1,19 @@
+{#-
+	Structured data for the Blogroll page. Included by `layouts/base.njk` (see its `schemaMap`).
+	Free text is output with `dump`, which gives a properly quoted and escaped JSON string (see `schema_section.njk`).
+#}
 <script type="application/ld+json">
 {
 	"@context": "https://schema.org",
 	"@type": "WebPage",
-	"name": "{{ title }} • {{ site.metaDescription }}",
+	"name": {{ (title + ' • ' + site.metaDescription) | dump | safe }},
 	"url": "{{ site.rootUrl }}{{ page.url | pretty }}",
-	"description": "{{ summary }}",
+	"description": {{ (summary or '') | dump | safe }},
 	"inLanguage": "{{ site.lang }}",
 	"mainEntity": {
 		"@type": "WebPage",
-		"name": "{{ title }} • {{ site.metaDescription }}",
-		"description": "{{ summary }}",
+		"name": {{ (title + ' • ' + site.metaDescription) | dump | safe }},
+		"description": {{ (summary or '') | dump | safe }},
 		"url": "{{ site.rootUrl }}{{ page.url | pretty }}"
 	}
 }

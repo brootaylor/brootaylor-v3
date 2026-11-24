@@ -1,14 +1,25 @@
+{#-
+	Structured data for the About page. Included by `layouts/base.njk` (see its `schemaMap`).
+	Free text is output with `dump`, which gives a properly quoted and escaped JSON string (see `schema_section.njk`).
+	The breadcrumb is a trail from the home page (Home > About), so `position` counts 1, 2 along the trail.
+#}
 <script type="application/ld+json">
 {
 	"@context": "https://schema.org",
 	"@type": "WebPage",
-	"name": "{{ title }} • {{ site.metaDescription }}",
+	"name": {{ (title + ' • ' + site.metaDescription) | dump | safe }},
 	"url": "{{ site.rootUrl }}{{ page.url | pretty }}",
-	"description": "{{ summary }}",
+	"description": {{ (summary or '') | dump | safe }},
 	"inLanguage": "{{ site.lang }}",
 	"breadcrumb": {
 		"@type": "BreadcrumbList",
 		"itemListElement": [
+			{
+				"@type": "ListItem",
+				"position": 1,
+				"name": "Home",
+				"item": "{{ site.rootUrl }}/"
+			},
 			{
 				"@type": "ListItem",
 				"position": 2,
@@ -19,8 +30,8 @@
 	},
 	"mainEntity": {
 		"@type": "WebPage",
-		"name": "{{ title }} • {{ site.metaDescription }}",
-		"description": "{{ summary }}",
+		"name": {{ (title + ' • ' + site.metaDescription) | dump | safe }},
+		"description": {{ (summary or '') | dump | safe }},
 		"url": "{{ site.rootUrl }}{{ page.url | pretty }}"
 	},
 	"primaryImageOfPage": {
@@ -29,18 +40,14 @@
 	},
 	"author": {
 		"@type": "Person",
-		"name": "{{ site.author.name }}",
+		"name": {{ site.author.name | dump | safe }},
 		"address": {
 			"@type": "PostalAddress",
-			"addressLocality": "Crawley",
-			"addressRegion": "West Sussex",
-			"addressCountry": "GB"
+			"addressLocality": {{ site.author.address.locality | dump | safe }},
+			"addressRegion": {{ site.author.address.region | dump | safe }},
+			"addressCountry": {{ site.author.address.country | dump | safe }}
 		}
 	},
-	"sameAs": [
-		{% for url in site.socialMedia -%}
-		"{{ url }}"{% if not loop.last %},{% endif%}
-		{% endfor -%}
-	]
+	"sameAs": {{ site.socialMedia | dump | safe }}
 }
 </script>

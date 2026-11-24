@@ -1,7 +1,7 @@
 ---
 title: "What I'm doing now"
 # Populates the `meta description` for a page
-summary: "A place to log what I've got on the go right now&hellip;ish. It could be about anything really. Like work related stuff, what I'm reading, listening to, watching, learning, planning, and reflecting on."
+summary: "A place to log what I've got on the go right now…ish. It could be about anything really. Like work related stuff, what I'm reading, listening to, watching, learning, planning, and reflecting on."
 # Populates the opening / `lead` text on a page
 lead:
   - It always seems to go by so quickly. Spring and Summer I mean.

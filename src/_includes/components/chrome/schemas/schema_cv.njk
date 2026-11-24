@@ -39,9 +39,7 @@
 	{%- if updated %}
 	"dateModified": "{{ updated | dateTime }}",
 	{%- endif %}
-	{#- NOTE: The other pages' breadcrumbs have one item, with `position` matching the page's slot in the main navigation.
-	   The CV isn't in the main navigation, so there's no slot to use. Instead this is a proper trail (Home > My CV),
-	   as Google expects a breadcrumb trail to start from the home page. #}
+	{#- Like every other page, this is a trail from the home page (Home > My CV), so `position` counts 1, 2 along the trail #}
 	"breadcrumb": {
 		"@type": "BreadcrumbList",
 		"itemListElement": [
@@ -74,9 +72,9 @@
 		},
 		"address": {
 			"@type": "PostalAddress",
-			"addressLocality": "Crawley",
-			"addressRegion": "West Sussex",
-			"addressCountry": "GB"
+			"addressLocality": {{ site.author.address.locality | dump | safe }},
+			"addressRegion": {{ site.author.address.region | dump | safe }},
+			"addressCountry": {{ site.author.address.country | dump | safe }}
 		},
 		"knowsAbout": {{ knowsAbout | dump | safe }},
 		"sameAs": [
