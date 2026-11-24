@@ -1,4 +1,5 @@
 import Image from '@11ty/eleventy-img';
+import { sharedImageOptions } from '../../../../lib/utils/images/sharedImageOptions.js';
 import normalizeUrl from 'normalize-url';
 
 /**
@@ -27,12 +28,7 @@ const getFavicon = async (url) => {
         outputDir: './dist/assets/images/blogroll/',
         filenameFormat: (hash, src, width, format) =>
           `${hostname}-${width}.${format}`,
-        cacheOptions: {
-          duration: '1y',
-        },
-        sharpWebpOptions: {
-          quality: 80,
-        },
+        ...sharedImageOptions,
       },
     );
   } catch {

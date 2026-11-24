@@ -5,40 +5,20 @@
 {# Uses `base.njk` as base document (ie. extends on it) #}
 {% extends "layouts/base.njk" %}
 
-{#
-	*** A `titleMissingText` variable to make sure an `h1` title is supplied ***
-#}
-{% set titleMissingText = '* Title text is missing *' %}
+{# Shared page title and lead macros - see components/core/page-heading/page-heading.njk #}
+{% from "components/core/page-heading/page-heading.njk" import pageTitle, pageLead %}
 
 {# This block `content` relates to the same block on the `base.njk` layout file #}
 {% block content %}
 	<article class="wrapper | flow">
 
 		<header>
-			{# This `title` comes from the front matter in the relevant `.md` file - within the `projects` directory #}
-			{% if title %}
-				<h1>
-					{{- title | safe -}}
-				</h1>
-			{% else %}
-				{# Pages need a `title` hence the reason for this fallback #}
-				<h1>{{ titleMissingText }}</h1>
-			{% endif %}
+			{{ pageTitle(title) }}
 		</header>
 
-		{% if lead %}
-			{# This content comes from the `front matter` in the relevant `.md` file - within the `projects` directory #}
-			<div class="lead | crop--loose | flow">
-				{# Loops through each `text` entry belonging to `lead` #}
-				{% for paragraph in lead %}
-					<p>{{ paragraph | safe }}</p>
-				{% endfor %}
+		{{ pageLead(lead) }}
 
-				<hr>
-			</div>
-		{% endif %}
-
-		{# This content comes from the markdown in the relevant `.md` file - within the `projects` directory #}
+		{# The page's own content, from its Markdown #}
 		{{ content | safe }}
 
 		{# This content comes from the front matter in the relevant `.md` file - within the `projects` directory #}

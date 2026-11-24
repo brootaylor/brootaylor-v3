@@ -30,7 +30,7 @@ date: 2024-09-03T17:40:00
         {% if bookmark.data.bookmarkAuthor %}<span class="visually-hidden"> &mdash; written by</span><i aria-hidden="true"> &rarr;</i> <em>{{ bookmark.data.bookmarkAuthor | safe }}</em>{% endif -%}
         </a>
       </h2>
-      <time datetime="{{ bookmark.date | dateTime }}">{{ bookmark.date | dateTimeReadable("d LLLL y, ") }}{{ bookmark.date | dateTimeReadable("t") | lower }}</time>
+      <time datetime="{{ bookmark.date | dateTime }}">{{ bookmark.date | dateTimeReadable }}</time>
       <div class="bookmarks__original"><span class="visually-hidden">Original source can be viewed at</span> <i aria-hidden="true">&rarr;</i> <a href="{{ bookmark.data.bookmarkExternal }}">{{ bookmark.data.bookmarkLabel }}</a></div>
     </article>
   </li>

@@ -23,7 +23,7 @@ date: 2024-03-05T16:59:00
   <li class="writing__list-item">
     <article class="writing__summary | flow">
       <h2><a href="{{ writing.url }}">{{ writing.data.title | safe }}</a></h2>
-      <time datetime="{{ writing.date | dateTime }}">{{ writing.date | dateTimeReadable("d LLLL y, ") }}{{ writing.date | dateTimeReadable("t") | lower }}</time>
+      <time datetime="{{ writing.date | dateTime }}">{{ writing.date | dateTimeReadable }}</time>
       {%- if writing.data.lead -%}
         {% for paragraph in writing.data.lead %}
 					<p>{{ paragraph | safe }}</p>

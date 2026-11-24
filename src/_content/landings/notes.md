@@ -25,7 +25,7 @@ date: 2024-03-05T16:59:00
     <article class="note__summary">
       <h2 class="visually-hidden">{{ note.data.title }}</h2>
       <a href="{{ note.url }}">
-        <time datetime="{{ note.date | dateTime }}">{{ note.date | dateTimeReadable("d LLLL y, ") }}{{ note.date | dateTimeReadable("t") | lower }}</time>
+        <time datetime="{{ note.date | dateTime }}">{{ note.date | dateTimeReadable }}</time>
       </a>
       {{ note.templateContent | safe | trim }}
     </article>

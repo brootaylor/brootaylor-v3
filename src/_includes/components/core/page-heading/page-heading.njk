@@ -1,0 +1,46 @@
+{#
+	Page heading
+	====================
+	The title (`<h1>`) and lead (introduction) at the top of every layout.
+	Import with: {% from "components/core/page-heading/page-heading.njk" import pageTitle, pageLead %}
+#}
+
+{#
+	pageTitle: the page's `<h1>`
+
+	@param title   The front matter `title`. Every page needs an `<h1>`, so if it's missing a visible
+	               "* Title text is missing *" heading shows instead, to make the gap easy to spot.
+	@param hidden  Optional. `true` hides the title visually; screen readers still get it. Notes and photos use
+	               this, because their title is just the date, which the byline already shows.
+	               The missing-title heading always shows.
+
+	Extra markup can be added inside the `<h1>`, after the title, with `{% call %}`. Bookmarks use this for the author:
+	  {% call pageTitle(title) %}…{% endcall %}
+	REF: https://mozilla.github.io/nunjucks/templating.html#call
+#}
+{% macro pageTitle(title, hidden = false) -%}
+	{%- if title -%}
+		<h1{% if hidden %} class="visually-hidden"{% endif %}>{{ title | safe }}{% if caller %}{{ caller() }}{% endif %}</h1>
+	{%- else -%}
+		<h1>* Title text is missing *</h1>
+	{%- endif -%}
+{%- endmacro %}
+
+{#
+	pageLead: the introduction paragraphs, followed by a rule
+
+	@param lead  The front matter `lead` (a list, one entry per paragraph). Nothing is output without it.
+	@param crop  Optional. The width limit class (`utilities/_crop.scss`). `crop--loose` by default;
+	             the contact page uses the narrower `crop--mid`.
+#}
+{% macro pageLead(lead, crop = 'crop--loose') -%}
+	{%- if lead -%}
+		<div class="lead | {{ crop }} | flow">
+			{%- for paragraph in lead %}
+				<p>{{ paragraph | safe }}</p>
+			{%- endfor %}
+
+			<hr>
+		</div>
+	{%- endif -%}
+{%- endmacro %}
