@@ -2,7 +2,7 @@
  * "Reply to this post by email"
  * =============================
  *
- * Enhances the reply paragraph at the end of writing posts (`layouts/writing.njk`). Its email option starts
+ * Enhances the reply paragraph at the end of writing posts (`components/units/reply/reply.njk`). Its email option starts
  * `hidden`, with the address scrambled (base64, by the `obscureEmail` filter) so it isn't readable in the HTML.
  *
  * This decodes the address with the browser's built-in `atob()`, makes the link a `mailto:` with

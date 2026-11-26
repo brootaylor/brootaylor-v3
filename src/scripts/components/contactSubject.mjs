@@ -3,7 +3,7 @@
  * =====================================
  *
  * Writing posts link to the contact form with the post named in the address
- * (eg. `/contact?subject=Re%3A%20My%20post`, see `layouts/writing.njk`). This fills in the form's Subject
+ * (eg. `/contact?subject=Re%3A%20My%20post`, see `components/units/reply/reply.njk`). This fills in the form's Subject
  * field with it, so readers don't have to say which post they're replying to.
  *
  * - It only fills in an empty field, so it never replaces something already there (eg. a value the

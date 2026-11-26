@@ -1,0 +1,36 @@
+{#
+	Reply options
+	====================
+	The "Thanks for reading…" paragraph at the end of a post: a contact form link that always works, plus an email
+	link that JavaScript adds. Import it like so:
+	{% from "components/units/reply/reply.njk" import reply %}
+	{{ reply(title, site.author.email) }}
+
+	@param title  The post's title. Both options use "Re: <title>" as the subject.
+	@param email  The address for the email option (`site.author.email`). Passed in because an imported macro
+	              can't see the page's data.
+
+	- `id="reply"`: the feed's "Reply to this post" link points here (see `feed.njk`). Use it once per page.
+	- The contact form link carries "Re: <title>" in its address (`?subject=`, URL-encoded by `urlencode`), and
+	  `scripts/components/contactSubject.mjs` puts that in the form's Subject field. Without JavaScript the subject
+	  is just ignored.
+	- The email option starts `hidden` (gone for everyone, screen readers included), because it needs JavaScript:
+	  `scripts/components/replyByEmail.mjs` turns the scrambled address into a `mailto:` link, with "Re: <title>" as
+	  the subject, then shows it. Without JavaScript the sentence still reads correctly: "…share your thoughts, you
+	  can use my contact form."
+	- The address is scrambled at build time (`obscureEmail` filter), so it isn't readable in the HTML.
+	- Don't give `.reply-by-email` a `display` rule: it would override `hidden` and show a link that can't work.
+	- `post-reply` makes it italic (`_reply.scss`), and `mt-xxlg` sets it further apart from the post.
+#}
+{% macro reply(title, email) %}
+<p id="reply" class="post-reply | mt-xxlg">
+	Thanks for reading. If you'd like to share your thoughts, you can
+	<span class="reply-by-email"
+		data-reply-email="{{ email | obscureEmail }}"
+		data-reply-subject="{{ title }}"
+		hidden>
+		<a>reply to this post by email</a> or
+	</span>
+	use my <a href="/contact?subject={{ ('Re: ' + title) | urlencode }}">contact form</a>.
+</p>
+{% endmacro %}
