@@ -2,7 +2,7 @@ name: Trigger Netlify Daily Build
 
 on:
   schedule:
-    - cron: '0 8 * * *' # This will run the action every day at 08:00 UTC / 09:00 BST (GMT+1)
+    - cron: '0 8 * * *' # Every day at 08:00 UTC: 08:00 UK time in winter, 09:00 during British Summer Time
   workflow_dispatch: # This allows the workflow to be run manually
 
 # This job only sends one request to Netlify - it never reads or writes

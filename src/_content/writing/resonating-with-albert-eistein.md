@@ -1,9 +1,10 @@
 ---
-title: "Resonating with Albert Eistein"
+title: "Resonating with Albert Einstein"
 # Populates the `meta description` for a page
-summary: "Some quotes by Albert Eistein that deeply resonate at the moment."
+summary: "Some quotes by Albert Einstein that deeply resonate at the moment."
 
 date: 2023-02-14T10:08:00
+updated: 2026-11-24T17:14:45.000Z
 
 location:
   locality: "Crawley"
@@ -15,7 +16,7 @@ category:
 - "creativity"
 ---
 
-Some quotes by Albert Eistein that deeply resonate at the moment&hellip;
+Some quotes by Albert Einstein that deeply resonate at the moment&hellip;
 
 > Imagination is more important than knowledge. For knowledge is limited to all we now know and understand, while imagination embraces the entire world, and all there ever will be to know and understand.
 

@@ -2,7 +2,7 @@
 	Standard blockquote
 	====================
 	NOTE: A call makes it easier to pass a lot of markup to your macros. A macro can access the passed content as `caller`.
-	REF: https://adonisjs.com/docs/3.2/templating#_callcaller
+	REF: https://mozilla.github.io/nunjucks/templating.html#call
 #}
 {% macro blockquote(author, citHref, citLabel, style) -%}
   <blockquote{% if style %} class="{{ style }}"{% endif %}>

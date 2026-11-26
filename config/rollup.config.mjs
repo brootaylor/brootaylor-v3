@@ -3,21 +3,21 @@
  */
 
 // Node modules...
-import json from '@rollup/plugin-json'
-import { nodeResolve } from '@rollup/plugin-node-resolve'
-import commonjs from '@rollup/plugin-commonjs'
-import terser from '@rollup/plugin-terser'
+import json from '@rollup/plugin-json';
+import { nodeResolve } from '@rollup/plugin-node-resolve';
+import commonjs from '@rollup/plugin-commonjs';
+import terser from '@rollup/plugin-terser';
 
 // Setting some directory path variables...
-const src = './src/'
-const dist = './dist/'
+const src = './src/';
+const dist = './dist/';
 
 // Data...
-import site from '../src/_data/site.js'
+import site from '../src/_data/site.js';
 
 // Logged once here rather than in `primaryPlugins()`, which runs for every config
 if (site.environment === 'production') {
-  console.log('Production environment config - minifying JS')
+  console.log('Production environment config - minifying JS');
 }
 
 /**
@@ -25,11 +25,7 @@ if (site.environment === 'production') {
  */
 function primaryPlugins() {
   // Setting the plugins...
-  const plugins = [
-    json(),
-    nodeResolve(),
-    commonjs()
-  ]
+  const plugins = [json(), nodeResolve(), commonjs()];
 
   /**
    * 'Production' environment check
@@ -38,10 +34,10 @@ function primaryPlugins() {
   if (site.environment === 'production') {
     plugins.push(
       // JS minification
-      terser()
-    )
+      terser(),
+    );
   }
-  return plugins
+  return plugins;
 }
 
 /**
@@ -49,8 +45,8 @@ function primaryPlugins() {
  */
 function vendorPlugins() {
   // Setting the plugins...
-  const plugins = [json(), nodeResolve()]
-  return plugins
+  const plugins = [json(), nodeResolve()];
+  return plugins;
 }
 
 /**
@@ -61,20 +57,20 @@ function vendorPlugins() {
  */
 const moduleConfig = {
   input: {
-    main: `${src}scripts/main-modules.mjs`
+    main: `${src}scripts/main-modules.mjs`,
   },
   output: {
     dir: `${dist}scripts/modules`,
     format: 'esm',
     entryFileNames: '[name].mjs',
     chunkFileNames: '[name]-[hash].mjs',
-    sourcemap: true
+    sourcemap: true,
   },
   plugins: primaryPlugins(),
   watch: {
-    clearScreen: false
-  }
-}
+    clearScreen: false,
+  },
+};
 
 /**
  * Vendor config for vendor / 3rd party scripts
@@ -83,28 +79,28 @@ const moduleConfig = {
  */
 const configVendor = {
   input: {
-    vendor: `${src}scripts/vendor.mjs`
+    vendor: `${src}scripts/vendor.mjs`,
   },
   output: {
     dir: `${dist}scripts/vendor`,
     format: 'iife',
     entryFileNames: '[name].js',
-    sourcemap: true
+    sourcemap: true,
   },
   plugins: vendorPlugins(),
   watch: {
-    clearScreen: false
-  }
-}
+    clearScreen: false,
+  },
+};
 
 // `main.mjs` is always built, so Rollup always has something to build. Whether pages load it is up to
 // `scriptsMain` in `_data/site.js` (see `components/chrome/scripts/scripts.njk`).
-const configs = [moduleConfig]
+const configs = [moduleConfig];
 
 // Vendor / 3rd party scripts: only built when pages load them (`scriptsMain` and `scriptsVendor`)
 if (site.scriptsMain && site.scriptsVendor) {
-  configs.push(configVendor)
+  configs.push(configVendor);
 }
 
 // 'Spits' out / exports the necessary config stuff...
-export default configs
+export default configs;

@@ -9,7 +9,7 @@ export default {
   metaImage: '/assets/images/common/broo-social-square-600.jpg',
   metaImageAlt: 'Profile picture of Bruce Taylor',
   logoAlt: 'Site logo for Bruce Taylor',
-  lang: 'en-gb',
+  lang: 'en-GB', // Page language (a BCP 47 code). Case doesn't matter to browsers; this is the usual way to write it: lowercase language, uppercase country.
   startUrl: '/',
   display: 'standalone',
   rootUrl: isLocal ? process.env.LOCAL_ENV_URL : process.env.URL || '',
@@ -18,7 +18,6 @@ export default {
   themeColorAndroid: '#212227',
   themeColorIos: '#212227',
   backgroundColorAndroid: '#ffffff',
-  accentColor: '#212227',
   favicon: '/assets/ico/favicon.ico',
   icon: '/assets/ico/apple-touch-icon.png',
   icon192: '/assets/ico/android-chrome-192x192.png',

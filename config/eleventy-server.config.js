@@ -1,5 +1,5 @@
 export default {
-  // Default values are shown:
+  // Eleventy Dev Server options. Most are the defaults; `watch` is set for this site.
 
   // Whether the live reload snippet is used
   liveReload: true,
@@ -15,7 +15,8 @@ export default {
   // Accepts an Array of file paths or globs (passed to `chokidar.watch`).
   // Works great with a separate bundler writing files to your output folder.
   // e.g. `watch: ["_site/**/*.css"]`
-  watch: ['dist/**/*.css'],
+  // Reload when Sass writes new CSS or Rollup writes new scripts (`npm run dev` runs both in watch mode)
+  watch: ['dist/**/*.css', 'dist/scripts/**/*.mjs'],
 
   // Show local network IP addresses for device testing
   showAllHosts: false,
@@ -28,4 +29,4 @@ export default {
 
   // Change the default file encoding for reading/serving files
   encoding: 'utf-8',
-}
+};

@@ -268,7 +268,8 @@ export async function runAudit({ isLive = false } = {}) {
  * Skipped when this file is imported (e.g. by the Netlify plugin).
  */
 const isCommandLine =
-  process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+  process.argv[1] &&
+  resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
 if (isCommandLine) {
   const args = process.argv.slice(2);
@@ -277,7 +278,10 @@ if (isCommandLine) {
     .then(({ reportPath }) => {
       if (args.includes('--view')) {
         const opener = process.platform === 'darwin' ? 'open' : 'xdg-open';
-        spawn(opener, [reportPath], { detached: true, stdio: 'ignore' }).unref();
+        spawn(opener, [reportPath], {
+          detached: true,
+          stdio: 'ignore',
+        }).unref();
       }
     })
     // Never fail the build - Lighthouse results are informational

@@ -1,12 +1,13 @@
 ---
-title: "Project-specifc Node version using .nvmrc"
+title: "Project-specific Node version using .nvmrc"
 # Populates the `meta description` for a page
-summary: "Project-specifc Node version using .nvmrc"
+summary: "Project-specific Node version using .nvmrc"
 # Populates the opening / `lead` text on a page
 lead:
-  - "Project-specifc Node version using .nvmrc"
+  - "Project-specific Node version using .nvmrc"
 
 date: 2021-01-07T15:48:00
+updated: 2026-11-24T17:14:45.000Z
 
 location:
   locality: "Crawley"
@@ -21,7 +22,7 @@ category:
 eleventyExcludeFromCollections: true
 ---
 
-Project-specifc Node version using .nvmrc
+Project-specific Node version using .nvmrc
 
 ---
 

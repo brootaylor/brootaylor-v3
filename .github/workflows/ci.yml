@@ -53,8 +53,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # ESLint (with the Prettier plugin) covers the .js/.mjs source files.
-      # `config/` (build tooling) is left out on purpose - see `eslint.config.js`.
+      # ESLint (with the Prettier plugin) covers the .js/.mjs files, including
+      # the build tooling in `config/`.
       - name: Lint scripts
         run: npm run lint:scripts
 

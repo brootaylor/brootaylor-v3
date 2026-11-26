@@ -15,7 +15,7 @@
 	#}
 	{% set currentUrl = page.url | pretty %}
 
-	{# Pulls content from navigation.json data file #}
+	{# Pulls content from the `_data/navigation.js` data file #}
 	{% for navitem in navigation.mainnav %}
 		{% if loop.first %}<ul role="list" class="navigation__list | no-list">{% endif %}
 			<li class="navigation__item">

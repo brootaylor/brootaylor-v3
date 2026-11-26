@@ -1,3 +1,3 @@
 # Transforms
 
-Transform plugin scripts live in this directory.
+[Transform plugin scripts](https://www.11ty.dev/docs/transforms/) live in this directory.

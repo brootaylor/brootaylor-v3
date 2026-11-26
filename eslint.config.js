@@ -12,11 +12,11 @@ import importXPlugin, {
 } from 'eslint-plugin-import-x';
 
 export default [
-  // Files never linted: dist/config are build output/tooling config, audits
-  // is a generated Lighthouse report, .netlify is Netlify CLI's local dev
-  // cache (vendored/bundled code, not our source).
+  // Files never linted: dist is build output, audits is a generated
+  // Lighthouse report, .netlify is Netlify CLI's local dev cache
+  // (vendored/bundled code, not our source).
   {
-    ignores: ['dist/**', 'config/**', 'audits/**', '.netlify/**'],
+    ignores: ['dist/**', 'audits/**', '.netlify/**'],
   },
 
   // Base rules applied to every JS/MJS file in the repo.
@@ -54,6 +54,7 @@ export default [
   {
     files: [
       '.eleventy.js',
+      'config/**/*.{js,mjs}',
       'lib/**/*.js',
       'netlify/plugins/**/*.js',
       'src/_data/**/*.js',

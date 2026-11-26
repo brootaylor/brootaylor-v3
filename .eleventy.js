@@ -88,16 +88,14 @@ export default function (eleventy) {
   eleventy.addPassthroughCopy('./src/assets/images');
   eleventy.addPassthroughCopy('./src/assets/docs');
 
-  // Enable data deep merge
-  eleventy.setDataDeepMerge(true);
-
   // Config
   return {
+    // Template formats Eleventy processes. Only `.md` and `.njk` are used at the moment; `liquid` and `html`
+    // are kept so those templates can be added later without changing the config.
     templateFormats: ['md', 'njk', 'liquid', 'html'],
 
-    pathPrefix: '',
-
     markdownTemplateEngine: 'njk',
+    // `.html` templates are processed as Nunjucks, like the rest of the site (Eleventy's default would be Liquid)
     htmlTemplateEngine: 'njk',
     dataTemplateEngine: 'njk',
 
