@@ -85,7 +85,13 @@ export default function (eleventy) {
   // so there's no `fonts` or `video` folder. Add a line here if either comes back.
   eleventy.addPassthroughCopy('./src/assets/ico');
   eleventy.addPassthroughCopy('./src/assets/icons');
-  eleventy.addPassthroughCopy('./src/assets/images');
+  // Images, except the photo post originals (`{% photo %}` makes resized copies of those).
+  // In `posts/photos/`, only the `--thumbnail` files are copied.
+  eleventy.addPassthroughCopy('./src/assets/images', {
+    filter: (relativePath) =>
+      !relativePath.startsWith('posts/photos/') ||
+      relativePath.includes('--thumbnail'),
+  });
   eleventy.addPassthroughCopy('./src/assets/docs');
 
   // Config
