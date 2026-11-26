@@ -42,7 +42,7 @@ date: 2026-10-20T10:37:31.000Z
 
 {% from "components/core/images/images.njk" import imageFigure %}
 {{ imageFigure(
-  "/assets/images/pages/about/broo_profile_about.jpg",
+  "/assets/images/pages/about/broo_profile_about_bw.jpg",
   "Profile headshot of myself, Bruce Taylor",
   "800",
   "1000",
