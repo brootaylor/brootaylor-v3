@@ -19,12 +19,11 @@
 
   .tag-list {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: balance;
     gap: 0.5ch;
 
     li {
       font-size: 0.9rem;
-      display: inline-block;
     }
   }
 
