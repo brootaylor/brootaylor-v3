@@ -1,0 +1,15 @@
+{#
+	Tag index
+	====================
+	Every tag with a page, A–Z, each with how many posts use it. Used by `_content/landings/tags/tags.md` (`/tags`).
+
+	- The tags come from the `tagPages` collection (`lib/collections/tagPages.js`).
+	- `role="list"`: Safari drops list semantics from a list with `list-style: none`, which `no-list` sets.
+	  The role puts them back.
+	- Styles: `components/units/tags/_tags.scss` (shared with the tags at the end of each post).
+#}
+<ul role="list" class="tag-list | no-list">
+{%- for tag in collections.tagPages %}
+  <li><a href="/tags/{{ tag.slug }}">{{ tag.label }}</a> ({{ tag.posts.length }})</li>
+{%- endfor %}
+</ul>

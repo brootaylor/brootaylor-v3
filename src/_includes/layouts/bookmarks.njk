@@ -11,6 +11,9 @@
 {# Shared page title and lead macros - see components/core/page-heading/page-heading.njk #}
 {% from "components/core/page-heading/page-heading.njk" import pageTitle, pageLead %}
 
+{# The post's tags, linked to their tag pages - see components/units/tags/tags.njk #}
+{% from "components/units/tags/tags.njk" import tagList %}
+
 {# This block `content` relates to the same block on the `base.njk` layout file #}
 {% block content %}
 	<article class="wrapper | flow">
@@ -30,6 +33,9 @@
 		{{ content | safe }}
 
 		<a href="{{ bookmarkExternal }}" class="button button--primary | mt-xxlg">View original source</a>
+
+		{# Tags with a tag page (see the `tagLinks` filter) #}
+		{{ tagList(category | tagLinks(collections.tagPages)) }}
 
 		<hr>
 

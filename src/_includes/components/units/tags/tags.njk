@@ -1,0 +1,31 @@
+{#
+	Tag list
+	====================
+	A post's tags, as links to their tag pages, near the end of the post. Import it like so:
+	{% from "components/units/tags/tags.njk" import tagList %}
+	{{ tagList(category | tagLinks(collections.tagPages)) }}
+
+	@param tags  The post's tags that have a page, as `{ slug, label }` (from the `tagLinks` filter).
+	             Passed in because an imported macro can't see the page's data.
+
+	- Nothing is output when none of the post's tags has a page.
+	- The `<hr>` sets the tags apart from the post's content above.
+	- "Tagged with" is a plain paragraph introducing the list, not a heading.
+	- `role="list"`: Safari drops list semantics (eg. "list, 5 items") from a list with `list-style: none`,
+	  which `no-list` sets. The role puts them back.
+	- Styles: `_tags.scss` (shared with the `/tags` page).
+#}
+{% macro tagList(tags) %}
+{%- if tags and tags.length -%}
+<hr>
+
+<div class="post-tags">
+	<p>Tagged with</p>
+	<ul role="list" class="tag-list | no-list">
+		{%- for tag in tags %}
+		<li><a href="/tags/{{ tag.slug }}">{{ tag.label }}</a></li>
+		{%- endfor %}
+	</ul>
+</div>
+{%- endif -%}
+{% endmacro %}

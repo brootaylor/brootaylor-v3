@@ -22,6 +22,7 @@ import { dateTimeReadable } from './lib/utils/filters/dateTimeReadable.js';
 import { shuffleArray } from './lib/utils/filters/shuffleArray.js';
 import { imageAlt } from './lib/utils/filters/imageAlt.js';
 import { obscureEmail } from './lib/utils/filters/obscureEmail.js';
+import { tagLinks } from './lib/utils/filters/tagLinks.js';
 
 // Import (transforms)
 import { minifyHtml } from './lib/utils/transforms/minifyHtml.js';
@@ -40,6 +41,7 @@ import { postWriting } from './lib/collections/postWriting.js';
 import { postNotes } from './lib/collections/postNotes.js';
 import { postBookmarks } from './lib/collections/postBookmarks.js';
 import { postPhotos } from './lib/collections/postPhotos.js';
+import { tagPages } from './lib/collections/tagPages.js';
 
 export default function (eleventy) {
   // Eleventy Dev Server
@@ -61,6 +63,7 @@ export default function (eleventy) {
   eleventy.addFilter('shuffle', shuffleArray); // Shuffles an array of items (eg. [1, 2, 3, 4, 5] => [3, 1, 5, 2, 4])
   eleventy.addFilter('imageAlt', imageAlt); // Guarantees an image alt attribute ends with terminal punctuation
   eleventy.addFilter('obscureEmail', obscureEmail); // Scrambles an email address so it isn't readable in the HTML (eg. the "reply by email" option on writing posts)
+  eleventy.addFilter('tagLinks', tagLinks); // A post's tags that have a tag page, eg. {{ category | tagLinks(collections.tagPages) }}
 
   // Transforms
   eleventy.addTransform('minifyHtml', minifyHtml);
@@ -80,6 +83,7 @@ export default function (eleventy) {
   eleventy.addCollection('postNotes', postNotes);
   eleventy.addCollection('postBookmarks', postBookmarks);
   eleventy.addCollection('postPhotos', postPhotos);
+  eleventy.addCollection('tagPages', tagPages); // One entry per tag used on enough posts (see `lib/utils/tags/tagSettings.js`)
 
   // Passthrough (copied to `dist/` as they are). The site uses system fonts and has no self-hosted video,
   // so there's no `fonts` or `video` folder. Add a line here if either comes back.

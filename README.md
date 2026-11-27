@@ -45,7 +45,8 @@ It's deployed by and hosted with [Netlify](https://www.netlify.com/).
 * [Eleventy](https://www.11ty.dev/) (SSG)
 * [Netlify](https://www.netlify.com/)
 * 📧 [Netlify contact form](https://docs.netlify.com/forms/setup/)
-* ✉️ [Reply option on writing posts](https://github.com/brootaylor/brootaylor-v3/blob/main/src/_includes/layouts/writing.njk): the contact form (with the post as the subject), plus an email link that's built in the browser so the address isn't in the page source
+* ✉️ [Reply option on writing posts](https://github.com/brootaylor/brootaylor-v3/blob/main/src/_includes/components/units/reply/reply.njk): the contact form (with the post as the subject), plus an email link that's built in the browser so the address isn't in the page source
+* 🏷 [Tags](https://github.com/brootaylor/brootaylor-v3/blob/main/lib/utils/tags/tagSettings.js) from each post's `category:` list: a page for every tag used on enough posts, an A–Z list at `/tags`, and tag links at the end of each post
 
 ---
 
@@ -56,7 +57,7 @@ Possible features / enhancements for the future:
 1.  ~~Light / Dark Theme option~~ ✔️
 2.  Implement [Cloudinary](https://cloudinary.com/) for images
 3.  Make better use of utility classes
-4.  Tags / categories
+4.  ~~Tags / categories~~ ✔️
 5.  Search
 6.  ~~Daily build `CronJob` (Netlify build hook trigger)~~ ✔️
 7.  ~~Add a Blogroll~~ ✔️
@@ -89,7 +90,7 @@ brootaylor.com
 │   ├── collections                # Eleventy collections
 │   ├── libraries                  # Eleventy libraries
 │   ├── shortcodes                 # Eleventy shortcodes
-│   ├── utils                      # Eleventy utilities (ie. filters, transforms, and the security headers written after each build)
+│   ├── utils                      # Eleventy utilities (ie. filters, transforms, tag helpers, and the security headers written after each build)
 │
 ├── netlify
 │   ├── edge-functions             # Netlify Edge Functions (run on Deno, not Node)

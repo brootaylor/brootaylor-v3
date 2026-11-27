@@ -1,0 +1,33 @@
+{#
+	Tag posts
+	====================
+	One tag's posts, newest first, on its tag page (`/tags/<tag>`). Used by `_content/landings/tags/tag.md`, which
+	makes one page per entry in the `tagPages` collection (`lib/collections/tagPages.js`) and passes that entry
+	in as `tag`.
+
+	- Each post shows like the writing list: its linked title, the kind of post and its date, then its lead
+	  (or its summary when it has no lead).
+	- The kind of post comes from its collection tag, eg. `notes` → "Note".
+#}
+<p>{{ tag.posts.length }} posts, newest first. <a href="/tags">All tags</a></p>
+
+<ul role="list" class="tag-posts | no-list | flow">
+{% for post in tag.posts %}
+  <li>
+    <article class="flow">
+      <h2><a href="{{ post.url }}">{{ post.data.title | safe }}</a></h2>
+      <p>
+        {%- if 'writing' in post.data.tags %}Writing{% elif 'notes' in post.data.tags %}Note{% elif 'bookmarks' in post.data.tags %}Bookmark{% elif 'photos' in post.data.tags %}Photo{% endif %}
+        &middot; <time datetime="{{ post.date | dateTime }}">{{ post.date | dateTimeReadable }}</time>
+      </p>
+      {%- if post.data.lead -%}
+        {% for paragraph in post.data.lead %}
+          <p>{{ paragraph | safe }}</p>
+        {%- endfor %}
+      {%- else %}
+        <p>{{ post.data.summary | safe }}</p>
+      {%- endif %}
+    </article>
+  </li>
+{% endfor -%}
+</ul>

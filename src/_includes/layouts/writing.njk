@@ -14,6 +14,9 @@
 {# Reply options (email and contact form) - see components/units/reply/reply.njk #}
 {% from "components/units/reply/reply.njk" import reply %}
 
+{# The post's tags, linked to their tag pages - see components/units/tags/tags.njk #}
+{% from "components/units/tags/tags.njk" import tagList %}
+
 {# This block `content` relates to the same block on the `base.njk` layout file #}
 {% block content %}
 	<article class="wrapper | flow">
@@ -27,6 +30,9 @@
 
 		{# The page's own content, from its Markdown #}
 		{{ content | safe }}
+
+		{# Tags with a tag page (see the `tagLinks` filter) #}
+		{{ tagList(category | tagLinks(collections.tagPages)) }}
 
 		{# Reply options. The feed's "Reply to this post" link points here (`#reply`). #}
 		{{ reply(title, site.author.email) }}
