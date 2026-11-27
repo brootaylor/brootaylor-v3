@@ -163,6 +163,7 @@ sup {
 code {
   font-family: var(--font-family-code); // See `base/_custom-properties.scss`
   color: var(--colour-code);
+  overflow-wrap: anywhere;
 }
 
 code,
