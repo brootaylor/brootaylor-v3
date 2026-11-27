@@ -8,7 +8,7 @@
 	  The role puts them back.
 	- Styles: `components/units/tags/_tags.scss` (shared with the tags at the end of each post).
 #}
-<ul role="list" class="tag-list | no-list">
+<ul role="list" class="tag-list | auto-grid | no-list">
 {%- for tag in collections.tagPages %}
   <li><a href="/tags/{{ tag.slug }}">{{ tag.label }}</a> ({{ tag.posts.length }})</li>
 {%- endfor %}

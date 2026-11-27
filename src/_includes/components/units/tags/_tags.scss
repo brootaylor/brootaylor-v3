@@ -7,28 +7,31 @@
  **********************************************************/
 
 .post-tags {
-  p,
-  .tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5ch;
+
+  // The "Tagged with" text at the start of the tag list
+  > span {
     font-size: 0.9rem;
   }
 
-  p {
-    display: inline-block;
-    margin-inline-end: 0.5ch;
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5ch;
+
+    li {
+      font-size: 0.9rem;
+      display: inline-block;
+    }
   }
 
+  // Remove the top margin on the tag list when it's inside the main content area
   #main & {
     .tag-list {
       margin-top: 0;
     }
-  }
-}
-
-.tag-list {
-  display: inline-block;
-
-  li {
-    display: inline-block;
-    margin-inline-end: 0.5ch;
   }
 }
