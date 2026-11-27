@@ -19,6 +19,7 @@
 
   .tag-list {
     display: flex;
+    flex-wrap: wrap; // Use `wrap` for better browser support, but `balance` is preferred if available
     flex-wrap: balance;
     gap: 0.5ch;
 
