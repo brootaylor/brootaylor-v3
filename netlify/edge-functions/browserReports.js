@@ -3,13 +3,13 @@
  * ===============
  *
  * Browsers post short reports here about problems they find on the site, and this writes one line per report
- * to Netlify's edge function logs (Netlify UI: Logs > Edge Functions), so problems show up instead of going
+ * to Netlify's edge function logs (Netlify UI: Cloud compute > Edge functions), so problems show up instead of going
  * unnoticed. The `Reporting-Endpoints` header that points browsers here is set in
  * `lib/utils/headers/contentSecurityPolicy.js`.
  *
  * What gets reported:
- * - Content Security Policy (CSP) violations: something the policy blocked, or would block (the report-only
- *   Trusted Types rules)
+ * - Content Security Policy (CSP) violations: something the policy blocked, or would block if a rule is being
+ *   tried out in report-only mode first
  * - Anything else browsers send to the `default` endpoint, eg. deprecation reports (the site uses a browser
  *   feature that's going away) and intervention reports (the browser stepped in, eg. blocked something heavy)
  *

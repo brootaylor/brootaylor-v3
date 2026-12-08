@@ -13,7 +13,7 @@
 const serviceWorkerUrl = '/serviceworker.js';
 
 /**
- * Trusted Types (see `lib/utils/headers/contentSecurityPolicy.js`): when they're enforced, `register()` refuses
+ * Trusted Types (see `lib/utils/headers/contentSecurityPolicy.js`): with them enforced, `register()` refuses
  * a plain string, because a script address is something an attacker could try to swap. So the address goes
  * through a named policy, `service-worker` (the only name the CSP allows), which accepts this one address and
  * nothing else. Browsers without Trusted Types just get the plain string.
