@@ -11,7 +11,7 @@ bodyClass: "now"
 
 dateShow: true # Show the date in the header for this page
 date: 2024-03-29T16:10:27.631Z
-updated: 2026-10-18T22:07:21.000Z
+updated: 2026-12-10T10:12:10.000Z
 
 location:
   locality: Home (Crawley, West Sussex)
@@ -23,8 +23,6 @@ eleventyExcludeFromCollections: false
 ## Work
 
 I'm still working, on a contract basis, as a "[**Full Stack**](/about#am-i-a-full-stack-developer) **Engineer**" for [Admiral Group Plc](/projects/admiral) on their customer facing websites. What was initially a 3 month contract *(started in April 2024)* has been extended a few times. Certainly been grateful for the continuity.
-
-It looks like my contract is due to end just before Christmas 2026. I'll be actively looking for new opportunities *(contract or perm)* that start in the new year.  {.call-out}
 
 ---
 
@@ -39,6 +37,7 @@ This site itself is also very much a project in progress. ["brootaylor-v3" is th
 A few of the bits I've pulled out of it along the way are shared as gists&hellip;
 
 * ["Ai" bot blocker](https://gist.github.com/brootaylor/cac258aca4a68746ba99036d7a4e808b){rel="external"} &mdash; *A Netlify Edge Function, with supporting robots.txt and honeypot, that blocks known AI training crawlers.*
+* [Content Security Policy check](https://gist.github.com/brootaylor/7c8bbfa02ad1a159d43492b2eb50c66f){rel="external"} &mdash; *Paste into the browser console to test a page's Content Security Policy, or run it automatically with something like Playwright.*
 * [Lockfile denylist scanner](https://gist.github.com/brootaylor/72388c711cfb3b610dde23cacd63e5ca){rel="external"} &mdash; *Node scripts that check npm lockfiles against a denylist, protecting projects from compromised packages.*
 * [Service worker](https://gist.github.com/brootaylor/c039f2413874d6b0c399038d6aeaa5cb){rel="external"} &mdash; *An offline-capable service worker, as an Eleventy (Nunjucks) template and as vanilla JavaScript.*
 
@@ -62,6 +61,7 @@ Also brushing up on some of my '*[survival skills](https://youtu.be/BFheNvvJGoQ)
 
 I usually have a few books on the go and switch to whichever suits my fancy at the time. These are the one's I'm reading at the moment&hellip;
 
+* [The Energy Trap](https://theenergytrap.org/){rel="external"}, *Richard Lyon*
 * [The Outsider](https://www.penguin.co.uk/books/182322/the-outsider-by-camus-albert/9780241458853){rel="external"}, *Albert Camus*
 * [The Song of Albion](https://www.stephenlawhead.com/the-song-of-albion){rel="external"}, *Stephen Lawhead*
 * [The Huntress: A Dragon's Blade Story](https://www.michaelrmiller.co.uk/novellas){rel="external"} &mdash; *(Novella)*, *Michael R. Miller*
@@ -80,6 +80,9 @@ I've been listening to a few podcasts lately. I've listed the ones I find myself
 
 While I don't necessarily agree with everything that's said in many of the episodes I've listened to &mdash; there are some gems if you're prepared to look for them and keep an open mind.
 
+* [The Rachel Blevins Show](https://open.spotify.com/show/7yEqPjbHH1zLYfKK2qJJgB?si=b4f709b3637047ce){rel="external"} &mdash; *Breaking down stories shaping global politics and U.S. foreign policy.*
+* [Glenn Diesen - Greater Eurasia Podcast](https://open.spotify.com/show/7cgkmsqkZOUIqGqYZpXlhz?si=3d210c59baa74d76){rel="external"} &mdash; *Russian foreign policy, Geoeconomics & Eurasian integration.*
+* [The Tech Report](https://open.spotify.com/show/5gu9QE4gkuGkriP7KTc6KO?si=57603ca55eed4f69){rel="external"} &mdash; *Conversations and updates from the fast changing world of technology.*
 * [The Duran](https://open.spotify.com/show/5DgkWsC3YjoyGBV03CFWnk?si=c62004134bbf40ed){rel="external"} &mdash; *Geopolitical analysis & interviews.*
 * [Planet: Critical](https://open.spotify.com/show/5zGRjKWThT6H18isBlVEY8?si=82195fb522014341){rel="external"} &mdash; *Investigative journalism and interviews on why the world is in crisis.*
 * [Lex Fridman](https://open.spotify.com/show/2MAi0BvDc6GTFvKFPXnkCL?si=cd92a945226b4603){rel="external"} &mdash; *Conversations about science, technology, history, philosophy and the nature of intelligence, consciousness, love, and power.*

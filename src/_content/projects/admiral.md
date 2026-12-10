@@ -15,7 +15,7 @@ socialImage:
 project:
   year: 2024 &mdash; Ongoing
   role: Full Stack Engineer
-  technologies: HTML5, CSS, SCSS, JavaScript <em>(ES5 & ES6+)</em>, jQuery, PHP, Twig, Drupal, SQL, Gulp, Vite, Docker, GitLab, GitHub, Azure DevOps Services, Azure Kubernetes Services, NGINX, Istio, Claude Code, CoPilot, Google Tag Manager <em>(GTM)</em>, Adobe Launch Tags, Figma, Genesys Web Messenger, Cookie Consent Management <em>(Civic, TrustArc)</em>.
+  technologies: HTML5, CSS, SCSS, JavaScript <em>(ES5 & ES6+)</em>, jQuery, PHP, Twig, Drupal, SQL, Gulp, Vite, Docker, GitLab, GitHub, Azure DevOps Services, Azure Kubernetes Services, NGINX, Istio, Cloudflare, Terraform, Claude Code, CoPilot, Google Tag Manager <em>(GTM)</em>, Adobe Launch Tags, Figma, Genesys Web Messenger, Cookie Consent Management <em>(Civic, TrustArc)</em>.
   order: 1
 
 # Image component rules / properties for projects list page
@@ -31,6 +31,7 @@ image:
   lazyLoad: true
 
 date: 2026-09-16T08:03:44.631Z
+updated: 2026-12-10T10:05:08.000Z
 
 eleventyExcludeFromCollections: false
 ---
@@ -51,8 +52,10 @@ Some of my key contributions *(so far)* include:
   <li><strong>Reduced technical debt</strong> and improved data maintainability and accuracy by leading the audit, consolidation, and optimisation of Google Tag Manager (GTM) configurations across the Group's web estate.</li>
   <li><strong>Strengthened <abbr title="General Data Protection Regulation.">GDPR</abbr> compliance</strong> by supporting the Group-wide consent and cookie transformation programme, embedding Cookie Consent Management <em>(Civic & TrustArc)</em> across multiple business units and applications.</li>
   <li><strong>Modernised critical platform infrastructure</strong> by taking ownership of the NGINX to Istio migration programme, supporting the wider engineering transformation objectives.</li>
+  <li><strong>Hardening frontend security</strong> by leading the implementation of a Content Security Policy (CSP) across the Group's marketing websites <em>(in progress)</em>.</li>
   <li><strong>Upskilled team</strong> by leading technical walkthroughs and knowledge-sharing sessions on <abbr title="Google Tag Manager.">GTM</abbr>, Genesys Web Messenger and Cookie Consent Manager integrations, increasing team autonomy and technical confidence.</li>
 </ul>
 
 *[CMP]: Consent Managment Platform.
 *[GDPR]: General Data Protection Regulation.
+*[CSP]: Content Security Policy.

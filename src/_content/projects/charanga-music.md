@@ -1,10 +1,10 @@
 ---
 title: Charanga Music
 # Populates the `meta description` for a page as well as the project landing page project-specific summary
-summary: Charanga Music needed a front-end boilerplate / component library to help with future projects.
+summary: Charanga Music needed a frontend boilerplate / component library to help with future projects.
 # Populates the opening / `lead` text on a page
 lead:
-  - Charanga Music needed a front-end boilerplate / component library to help with future projects.
+  - Charanga Music needed a frontend boilerplate / component library to help with future projects.
 
 # Social image details - (Is used by content sharing channels like Facebook, Twitter, WhatsApp, LinkedIn, RSS readers etc.)
 # ##########################################################################################################################
@@ -47,9 +47,9 @@ eleventyExcludeFromCollections: false
   "lazy")
 }}
 
-I worked with Charanga Music to craft a versatile front-end boilerplate / component library, ensuring reusability, extensibility, responsiveness, and accessibility.
+I worked with Charanga Music to craft a versatile frontend boilerplate / component library, ensuring reusability, extensibility, responsiveness, and accessibility.
 
-This streamlined their ability to swiftly develop and deploy future web offerings, maintaining top-notch front-end standards throughout the process.
+This streamlined their ability to swiftly develop and deploy future web offerings, maintaining top-notch frontend standards throughout the process.
 
 ---
 

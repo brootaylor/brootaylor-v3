@@ -10,7 +10,7 @@ bodyClass: "reading"
 
 dateShow: true # Show the date in the header for this page
 date: 2022-10-22T13:17:27.631Z
-updated: 2026-05-09T12:38:27.631Z
+updated: 2026-12-10T08:38:27.631Z
 
 location:
   locality: Home
@@ -29,6 +29,7 @@ So here goes...
 
 Books on the go at the moment.
 
+* [The Energy Trap](https://theenergytrap.org/){rel="external"}, *Richard Lyon*
 * [The Outsider](https://www.penguin.co.uk/books/182322/the-outsider-by-camus-albert/9780241458853){rel="external"}, *Albert Camus*
 * [The Song of Albion](https://www.stephenlawhead.com/the-song-of-albion){rel="external"}, *Stephen Lawhead*
 * [The Huntress: A Dragon's Blade Story](https://www.michaelrmiller.co.uk/novellas){rel="external"} &mdash; *(Novella)*, *Michael R. Miller*

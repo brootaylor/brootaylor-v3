@@ -81,7 +81,7 @@ date: 2025-09-16T08:10:27.631Z
           </header>
           <div class="card__body">
             <ul class="flow">
-              <li>Built ecommerce frontend solutions for Airmiles and Avios, mentored front-end developers and collaborated with back-end teams (Spring application and Oracle-based <abbr title="Content Management System.">CMS</abbr>) to ensure accurate, standards-compliant implementation.</li>
+              <li>Built ecommerce frontend solutions for Airmiles and Avios, mentored frontend developers and collaborated with back-end teams (Spring application and Oracle-based <abbr title="Content Management System.">CMS</abbr>) to ensure accurate, standards-compliant implementation.</li>
               <li>Led the adoption of web standards and accessibility, delivering stable, inclusive websites and personalised digital experiences.</li>
               <li>Worked in an Agile workflow, collaborated with stakeholders, UX designers, developers, and testers to deliver engaging digital solutions.</li>
             </ul>
