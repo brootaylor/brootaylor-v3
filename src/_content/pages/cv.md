@@ -15,7 +15,7 @@ bodyClass: "cv"
 
 dateShow: true # Show the date in the header for this page
 date: 2026-10-07T10:29:41.000Z
-updated: 2026-10-19T11:56:19.000Z
+updated: 2026-12-13T14:24:39.000Z
 ---
 
 {% from "components/units/cv/cv.njk" import cvRoles, cvEarlierRoles, cvSkills, cvProjects %}

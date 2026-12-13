@@ -32,6 +32,7 @@ export default {
         "Led the audit, consolidation, and optimisation of Google Tag Manager (GTM) configurations across the Group's web estate, reducing technical debt and improving data accuracy.",
         'Strengthened GDPR (General Data Protection Regulation) compliance by supporting the Group-wide consent and cookie transformation programme, embedding Cookie Consent Management (Civic & TrustArc).',
         'Took ownership of the NGINX to Istio migration programme, supporting the wider engineering infrastructure transformation.',
+        "Leading the implementation of a Content Security Policy (CSP) across the Group's marketing websites, hardening frontend security (in progress).",
         'Led knowledge-sharing sessions and technical walkthroughs, upskilling team members on GTM & custom JavaScript methods, Genesys Web Messenger, and Cookie Consent Manager integrations.',
       ],
       tech: [
@@ -53,6 +54,8 @@ export default {
         'Azure Kubernetes Services',
         'NGINX',
         'Istio',
+        'Cloudflare',
+        'Terraform',
         'Google Tag Manager (GTM)',
         'Adobe Launch Tags',
         'Figma',
@@ -129,47 +132,19 @@ export default {
         'Photoshop',
       ],
     },
-    {
-      organisation: 'Brunswick Group',
-      url: 'https://www.brunswickgroup.com/',
-      title: 'Frontend Web Developer',
-      type: 'Contracts',
-      start: '2022-04',
-      startLabel: 'April 2022',
-      end: '2023-02',
-      endLabel: 'February 2023',
-      // The two contracts weren't back-to-back, so say so rather than imply a continuous stint.
-      // (`start` / `end` span both of them.)
-      note: 'In two stints: April to June 2022, and January to February 2023.',
-      highlights: [
-        'Integrated a headless WordPress CMS and GSAP-based animations under tight deadlines.',
-        'Built and optimised brand-aligned corporate communication websites for high profile clients (Naspers / Prosus, Ariel Investments, Varo).',
-      ],
-      tech: [
-        'HTML5',
-        'CSS',
-        'SCSS',
-        'JavaScript',
-        'jQuery',
-        'Vue.JS',
-        'VueX',
-        'Vue Router',
-        'GSAP',
-        'Bootstrap 5',
-        'Bitbucket',
-        'WordPress (Headless CMS & Advanced Custom Fields)',
-        'Umbraco',
-        'Figma',
-        'JIRA',
-        'Confluence',
-      ],
-    },
   ],
 
   // Earlier roles, newest first. Kept brief, so `period` is a plain readable string (no `<time>`)
   // as some span multiple, non-contiguous contracts. They take the same optional `url`. One entry covering several
   // organisations uses `organisations` instead, a list of `{ name, url }`.
   earlierRoles: [
+    {
+      organisation: 'Brunswick Group',
+      url: 'https://www.brunswickgroup.com/',
+      title: 'Frontend Web Developer',
+      type: 'Contracts',
+      period: 'January – February 2023 & April – June 2022',
+    },
     {
       organisation: 'Currys plc',
       url: 'https://www.currysplc.com/',
@@ -260,6 +235,12 @@ export default {
         'A Netlify Edge Function, with supporting robots.txt and honeypot, that blocks known AI training crawlers.',
     },
     {
+      name: 'Content Security Policy check',
+      url: 'https://gist.github.com/brootaylor/7c8bbfa02ad1a159d43492b2eb50c66f',
+      description:
+        "Paste into the browser console to test a page's Content Security Policy, or run it automatically with something like Playwright.",
+    },
+    {
       name: 'Lockfile denylist scanner',
       url: 'https://gist.github.com/brootaylor/72388c711cfb3b610dde23cacd63e5ca',
       description:
@@ -329,6 +310,8 @@ export default {
         'Netlify',
         'Docker',
         'Azure DevOps',
+        'Cloudflare',
+        'Terraform',
       ],
     },
     {
@@ -396,6 +379,7 @@ export default {
         'Lighthouse Auditing',
         'Cookie Consent Management (Civic, TrustArc)',
         'GDPR Setup',
+        'Content Security Policy (CSP)',
       ],
     },
     {
