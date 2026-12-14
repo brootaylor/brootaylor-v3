@@ -12,17 +12,16 @@ location:
 category:
   - technology
   - industry
-  - math
+  - maths
   - web
   - ai
   - exhaustion
   - disillusionment
-  - mental
-  - health
+  - mental-health
 eleventyExcludeFromCollections: false
 ---
 
-Terence Tao said in an recent interview:
+Terence Tao said this in a recent interview:
 
 > […] And we were getting close to solving this problem. In fact somewhat infamously there were some human mathematicians who had a very near miss to the Navier-Stokes singularity and they got their results a day before OpenAI. […] In fact I think what happened was that the OpenAI team found out about this other team’s work and then they just had this emergency program. They fired up their biggest model and they poured millions of dollars so they could get there first. I’ve never seen such sort of like brutal competition especially with such money resources behind it.
 >
