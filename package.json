@@ -61,7 +61,7 @@
     "@11ty/eleventy-fetch": "^6.0.1",
     "@11ty/eleventy-img": "^7.1.1",
     "@11ty/eleventy-navigation": "^1.0.5",
-    "@11ty/eleventy-plugin-rss": "^3.1.0",
+    "@11ty/eleventy-plugin-rss": "^4.0.1",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
     "@puppeteer/browsers": "^3.3.3",
     "@rollup/plugin-commonjs": "^29.1.2",
@@ -72,7 +72,7 @@
     "chrome-launcher": "^1.2.3",
     "cross-env": "^10.1.0",
     "dotenv": "^18.0.10",
-    "html-minifier-terser": "^7.2.0",
+    "html-minifier-terser": "^8.0.0",
     "json-to-scss": "^1.6.2",
     "lighthouse": "^13.9.1",
     "luxon": "^3.7.2",
@@ -86,8 +86,8 @@
     "postcss-cli": "^12.0.0",
     "postcss-preset-env": "^11.6.3",
     "rimraf": "^6.1.6",
-    "rollup": "4.69.2",
-    "sass": "^1.108.2"
+    "rollup": "5.2.1",
+    "sass": "^2.3.0"
   },
   "devDependencies": {
     "eslint": "^10.17.0",
@@ -108,7 +108,6 @@
     "unix-dgram@2.0.7": true,
     "esbuild@0.28.1": true,
     "@parcel/watcher@2.6.0": true,
-    "fsevents@2.3.3": true,
     "netlify-cli@27.33.0": true
   }
 }
